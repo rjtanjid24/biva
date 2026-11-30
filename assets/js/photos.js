@@ -1,5 +1,9 @@
 const GALLERY_PHOTOS_DATA = [
     {
+        src: "assets/image/gallery/gallery-0.jpg",
+        caption: { bn: "প্রিয় ক্যাম্পাস", en: "My Campus" }
+    },
+    {
         src: "assets/image/gallery/gallery-1.jpg",
         caption: { bn: "স্টুডিও অন এয়ার", en: "Studio On Air" }
     },
@@ -9,6 +13,10 @@ const GALLERY_PHOTOS_DATA = [
     },
     {
         src: "assets/image/gallery/gallery-3.jpg",
+        caption: { bn: "সঞ্চালনা ও আবৃত্তি", en: "Hosting & Recitation" }
+    },
+        {
+        src: "assets/image/gallery/gallery-6.jpg",
         caption: { bn: "সঞ্চালনা ও আবৃত্তি", en: "Hosting & Recitation" }
     },
     {
