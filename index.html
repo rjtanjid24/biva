@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাইমা বিভা | ভয়েস আর্টিস্ট, ফিচার লেখক ও বাচিক শিল্পী</title>
+    <meta name="description" content="সাইমা বিভা – ভয়েস আর্টিস্ট, ফিচার ও লাইফস্টাইল লেখক, বাচিক শিল্পী এবং মৃৎশিল্পী। প্রকাশিত ফিচার, ভয়েস স্যাম্পল, অর্জন ও অভিজ্ঞতার পোর্টফোলিও।">
+    <meta name="keywords" content="সাইমা বিভা, Saima Biva, ভয়েস আর্টিস্ট, Voice Artist Bangladesh, ফিচার লেখক, লাইফস্টাইল, আপডেট টিভি, RAK Ceramics, Bangladesh Young Column Writers Forum">
+    <meta name="author" content="Saima Biva">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#e11d48">
+    <link rel="canonical" href="https://saimabiva.pro.bd/">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/image/logo/favicon.svg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#fb7185',
+                            DEFAULT: '#e11d48',
+                            dark: '#9f1239',
+                        },
+                        clay: {
+                            DEFAULT: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-rose-100 selection:text-brand-dark overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-md shadow-xs z-50 border-b border-slate-200/80">
+        <div class="container mx-auto px-5 sm:px-6 py-3.5 flex justify-between items-center gap-3">
+            <a href="#" class="text-2xl font-bold text-slate-900 tracking-tight shrink-0">
+                <span data-i18n="brandName">বিভা</span><span class="text-brand">.</span>
+            </a>
+
+            <div class="hidden lg:flex space-x-5 text-[15px] font-medium items-center text-slate-600">
+                <a href="#about" class="hover:text-brand transition" data-i18n="nav.about">পরিচিতি</a>
+                <a href="#voice" class="hover:text-brand transition" data-i18n="nav.voice">কণ্ঠস্বর</a>
+                <a href="#writing" class="hover:text-brand transition" data-i18n="nav.writing">প্রকাশিত লেখা</a>
+                <a href="#creativity" class="hover:text-brand transition" data-i18n="nav.creativity">শিল্পসত্তা</a>
+                <a href="#gallery" class="hover:text-brand transition" data-i18n="nav.gallery">গ্যালারি</a>
+                <a href="#awards" class="hover:text-brand transition" data-i18n="nav.awards">অর্জন</a>
+                <a href="#testimonials" class="hover:text-brand transition" data-i18n="nav.feedback">ফিডব্যাক</a>
+                <a href="#contact" class="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-brand transition" data-i18n="nav.contact">যোগাযোগ</a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button id="lang-toggle" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:border-brand hover:text-brand text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer">
+                    বাংলা | EN
+                </button>
+                <button id="mobile-menu-button" type="button" aria-label="Menu" class="lg:hidden text-slate-900 focus:outline-none p-1.5">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 pb-5 px-5 shadow-lg">
+            <div class="flex flex-col space-y-2.5 pt-3 text-center font-medium text-sm">
+                <a href="#about" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.about">পরিচিতি</a>
+                <a href="#voice" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.voice">কণ্ঠস্বর</a>
+                <a href="#writing" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.writing">প্রকাশিত লেখা</a>
+                <a href="#creativity" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.creativity">শিল্পসত্তা</a>
+                <a href="#gallery" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.gallery">গ্যালারি</a>
+                <a href="#awards" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.awards">অর্জন ও স্বীকৃতি</a>
+                <a href="#testimonials" class="text-slate-700 hover:text-brand py-2 border-b border-slate-100" data-i18n="nav.feedback">ফিডব্যাক</a>
+                <a href="#contact" class="bg-slate-900 text-white px-5 py-2.5 rounded-lg hover:bg-brand transition mt-1" data-i18n="nav.contact">যোগাযোগ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-28 sm:pt-32 pb-20 px-5 sm:px-6 bg-white relative z-10 border-b border-slate-100">
+        <div class="container mx-auto flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-16">
+            <div class="md:w-3/5 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-100 text-brand-dark text-xs sm:text-sm font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+                    <span data-i18n="hero.badge">Voice • Art • Literature</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.2]" data-i18n-html="hero.headline">
+                    কথার জাদুতে <br> <span class="text-brand">মুগ্ধতা ছড়াই...</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed text-justify" data-i18n-html="hero.p1">
+                    শুভেচ্ছা! আমি <strong>সাইমা বিভা</strong>। পেশায় একজন ভয়েস আর্টিস্ট, আর শখের বশে লেখক, পড়াশোনায় মৃৎশিল্পী। যান্ত্রিক এই নগরে মানুষের আবেগ যখন ক্রমশ যান্ত্রিকতায় রূপ নিচ্ছে, আমি চেষ্টা করি মেধা আর মনন দিয়ে আগলে রাখতে আমাদের সংস্কৃতি।
+                </p>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed text-justify" data-i18n="hero.p2">
+                    একই হাতে কখনো কাদামাটি দিয়ে গড়ি দৃশ্যমান অবয়ব, আবার কখনো শব্দের বুননে আঁকি অদৃশ্য ছবি। বিভার বহুমাত্রিক ভুবনে আপনাকে স্বাগতম।
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                    <a href="#voice" class="flex items-center justify-center gap-2.5 bg-slate-900 text-white px-7 py-3.5 rounded-xl font-medium hover:bg-brand transition shadow-md">
+                        <i class="fas fa-microphone-lines"></i>
+                        <span data-i18n="hero.btnVoice">ভয়েস ডেমো</span>
+                    </a>
+                    <a href="#writing" class="flex items-center justify-center gap-2.5 border border-slate-300 text-slate-700 px-7 py-3.5 rounded-xl font-medium hover:border-brand hover:text-brand bg-white transition">
+                        <i class="fas fa-newspaper"></i>
+                        <span data-i18n="hero.btnWriting">প্রকাশিত লেখা</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:w-2/5 flex justify-center relative">
+                <div class="absolute -z-10 w-64 h-64 bg-rose-100/80 rounded-full blur-3xl top-6 right-6"></div>
+                <div class="relative w-64 h-72 sm:w-80 sm:h-96 bg-slate-200 rounded-2xl overflow-hidden shadow-xl rotate-2 hover:rotate-0 transition duration-500 border-4 border-white group">
+                    <img src="assets/image/gallery/profile.jpg" alt="Saima Biva" class="object-cover w-full h-full transition duration-500 group-hover:scale-105"
+                         onerror="this.parentElement.innerHTML='<div class='w-full h-full flex flex-col items-center justify-center text-slate-400 gap-2 p-4 text-center'><i class='fas fa-user text-3xl'></i><span class='text-xs'>assets/image/gallery/profile.jpg</span></div>';">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About & Current Affiliations -->
+    <section id="about" class="py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-start">
+                <div class="lg:w-1/2">
+                    <h2 class="text-sm font-bold text-brand uppercase tracking-widest mb-2" data-i18n="about.kicker">বহুমাত্রিক প্রতিভা</h2>
+                    <h3 class="text-2xl sm:text-4xl font-bold text-slate-900 mb-6 leading-snug" data-i18n="about.title">কোথাও শব্দের বুনন, কোথাও মাটির গড়ন</h3>
+
+                    <div class="text-slate-600 space-y-4 text-base leading-relaxed text-justify">
+                        <p data-i18n-html="about.p1">
+                            সিরাজগঞ্জের মেয়ে সাইমা বিভা। রাজশাহী বিশ্ববিদ্যালয়ের চারুকলা অনুষদে 'মৃৎশিল্প ও ভাস্কর্য' বিভাগে অধ্যয়নরত। পড়াশোনা শিল্পের ভুবনে হলেও, পেশাগত জীবনে আমি নিজেকে মেলে ধরেছি একজন <strong>ভয়েস আর্টিস্ট</strong> হিসেবে।
+                        </p>
+                        <p data-i18n-html="about.p2">
+                            বর্তমানে <strong>আপডেট টিভি</strong>-তে নিউজ কন্টেন্টে নিয়মিত কণ্ঠ দিচ্ছি। এছাড়া বিভিন্ন কর্পোরেট প্রতিষ্ঠানের কলার টিউন, ওভিসি এবং বিজ্ঞাপনে কাজ করার অভিজ্ঞতা রয়েছে। পাশাপাশি গাজীপুরের <strong>RAK Ceramics</strong>-এ ৩ মাস মেয়াদী ইন্টার্নশিপ সম্পন্ন করেছি।
+                        </p>
+                        <p data-i18n-html="about.p3">
+                            কণ্ঠ দেওয়ার পাশাপাশি আমি লেখালেখি এবং মৃৎশিল্পের সাথেও যুক্ত। সাংগঠনিক নেতৃত্ব দিতেও ভালোবাসি—বর্তমানে <strong>বাংলাদেশ তরুণ কলাম লেখক ফোরামের রাজশাহী বিশ্ববিদ্যালয় শাখার সাধারণ সম্পাদক</strong> হিসেবে দায়িত্ব পালন করছি।
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80">
+                        <h4 class="font-bold text-slate-900 mb-6 border-b border-slate-100 pb-4 text-xl" data-i18n="about.panelTitle">
+                            বর্তমান ব্যস্ততা ও অভিজ্ঞতা
+                        </h4>
+                        <div id="affiliations-list" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Samples -->
+    <section id="voice" class="py-20 bg-white border-b border-slate-100">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+                <div>
+                    <span class="text-brand font-bold tracking-widest uppercase text-xs sm:text-sm" data-i18n="voice.kicker">প্রফেশনাল পোর্টফোলিও</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="voice.title">ভয়েস স্যাম্পল</h2>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="voice.sub">নির্বাচিত ভয়েস ওভার ও আবৃত্তির নমুনা</p>
+                </div>
+                <a href="https://www.voices.com/profile/saimabiva" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand transition">
+                    <i class="fas fa-microphone-lines text-brand"></i>
+                    <span>Voices.com</span>
+                </a>
+            </div>
+
+            <div id="voice-samples-grid" class="grid sm:grid-cols-2 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Published Writing Archive (Single Horizontal Slide Row) -->
+    <section id="writing" class="py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                <div>
+                    <span class="text-brand font-bold tracking-widest uppercase text-xs sm:text-sm" data-i18n="writing.kicker">প্রকাশিত লেখার আর্কাইভ</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="writing.title">ফিচার, ভ্রমণ ও লাইফস্টাইল</h2>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="writing.sub">জাতীয় গণমাধ্যমে প্রকাশিত নির্বাচিত ফিচার ও নিবন্ধ</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="writing-filters" class="flex flex-wrap gap-2"></div>
+                    <div class="flex items-center gap-2 ml-1">
+                        <button type="button" onclick="slideExtraArticles(-1)" aria-label="Slide Left" class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand transition flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" onclick="slideExtraArticles(1)" aria-label="Slide Right" class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand transition flex items-center justify-center cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="writing-extra-track" class="writing-extra-track"></div>
+        </div>
+    </section>
+
+    <!-- Creativity -->
+    <section id="creativity" class="py-20 bg-white border-b border-slate-100">
+        <div class="container mx-auto px-5 sm:px-6 text-center mb-10">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="creativity.title">শিল্প, সাহিত্য ও সংগঠন</h2>
+            <p class="text-slate-500 text-sm mt-1" data-i18n="creativity.sub">মাইক্রোফোনের বাইরে আমার পৃথিবী</p>
+        </div>
+        <div class="container mx-auto px-5 sm:px-6 grid md:grid-cols-3 gap-6">
+            <div class="group p-7 bg-slate-50/80 rounded-2xl border border-slate-200/60 hover:bg-white hover:shadow-md transition text-center">
+                <div class="w-14 h-14 bg-orange-50 rounded-full flex items-center justify-center mb-4 mx-auto text-clay group-hover:bg-clay group-hover:text-white transition">
+                    <i class="fas fa-palette text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-slate-800" data-i18n="creativity.c1Title">মৃৎশিল্প ও ভাস্কর্য</h3>
+                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="creativity.c1Desc">কাদামাটি দিয়ে দৃশ্যমান অবয়ব গড়া এবং ক্যানভাস রাঙানো।</p>
+            </div>
+            <div class="group p-7 bg-slate-50/80 rounded-2xl border border-slate-200/60 hover:bg-white hover:shadow-md transition text-center">
+                <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-4 mx-auto text-slate-700 group-hover:bg-slate-800 group-hover:text-white transition">
+                    <i class="fas fa-pen-nib text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-slate-800" data-i18n="creativity.c2Title">লেখালেখি</h3>
+                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="creativity.c2Desc">শব্দের বুননে গল্প বলা। ভ্রমণ, রান্না, লাইফস্টাইল ও সমসাময়িক বিষয়ে নিয়মিত ফিচার লিখি।</p>
+            </div>
+            <div class="group p-7 bg-slate-50/80 rounded-2xl border border-slate-200/60 hover:bg-white hover:shadow-md transition text-center">
+                <div class="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center mb-4 mx-auto text-green-600 group-hover:bg-green-600 group-hover:text-white transition">
+                    <i class="fas fa-users text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-slate-800" data-i18n="creativity.c3Title">সাংগঠনিক নেতৃত্ব</h3>
+                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="creativity.c3Desc">বাংলাদেশ তরুণ কলাম লেখক ফোরামের রাজশাহী বিশ্ববিদ্যালয় শাখার সাধারণ সম্পাদক হিসেবে তরুণ লেখকদের সাথে কাজ করছি।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Slideshow -->
+    <section id="gallery" class="py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="gallery.title">গ্যালারি</h2>
+                <p class="text-slate-500 text-sm mt-1" data-i18n="gallery.sub">কাজের ফাঁকে কিছু মুহূর্ত</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                    <div id="gallery-main-slide" class="lg:col-span-8"></div>
+                    <div id="gallery-thumbs" class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3"></div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mt-6">
+                    <button id="prevGallery" type="button" aria-label="Previous Photo" class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand transition flex items-center justify-center cursor-pointer">
+                        <i class="fas fa-chevron-left text-xs"></i>
+                    </button>
+                    <button id="nextGallery" type="button" aria-label="Next Photo" class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand transition flex items-center justify-center cursor-pointer">
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Recognition -->
+    <section id="awards" class="py-20 bg-white border-b border-slate-100 overflow-hidden">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="awards.title">অর্জন ও স্বীকৃতি</h2>
+                <p class="text-slate-500 text-sm mt-1" data-i18n="awards.sub">কাজের স্বীকৃতি স্বরূপ কিছু অর্জন ও সম্মাননা</p>
+            </div>
+
+            <div class="carousel-container relative max-w-6xl mx-auto">
+                <div class="award-track" id="carouselTrack"></div>
+
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <button id="prevSlide" type="button" aria-label="Previous Award" class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand transition flex items-center justify-center cursor-pointer">
+                        <i class="fas fa-chevron-left text-xs"></i>
+                    </button>
+                    <div id="carouselPagination" class="flex items-center"></div>
+                    <button id="nextSlide" type="button" aria-label="Next Award" class="w-9 h-9 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand transition flex items-center justify-center cursor-pointer">
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="container mx-auto px-5 sm:px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="feedback.title">ফিডব্যাক</h2>
+                <p class="text-slate-500 text-sm mt-1" data-i18n="feedback.sub">সহকর্মী ও ক্লায়েন্টরা যা বলেন</p>
+            </div>
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-5xl mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-950 text-white py-10">
+        <div class="container mx-auto px-5 sm:px-6 text-center">
+            <div class="mb-4">
+                <h2 class="text-3xl font-bold text-white tracking-tight">
+                    <span data-i18n="brandName">বিভা</span><span class="text-brand">.</span>
+                </h2>
+            </div>
+
+            <div class="flex justify-center gap-3.5 mb-5">
+                <a href="https://www.facebook.com/profile.php?id=61575542668515" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-[#1877F2] border border-slate-800 hover:bg-[#1877F2] hover:text-white transition" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/mst-saima-akter-5b6670252/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-[#0A66C2] border border-slate-800 hover:bg-[#0A66C2] hover:text-white transition" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.voices.com/profile/saimabiva" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-rose-400 border border-slate-800 hover:bg-brand hover:text-white transition" title="Voices.com">
+                    <i class="fas fa-microphone-lines"></i>
+                </a>
+                <a href="mailto:freeedu.bd@gmail.com" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-[#EA4335] border border-slate-800 hover:bg-[#EA4335] hover:text-white transition" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <div class="border-t border-slate-800 w-48 mx-auto mb-4"></div>
+
+            <p class="text-slate-400 text-xs" data-i18n="footer.copy">
+                &copy; ২০২৬ সাইমা বিভা। সর্বস্বত্ব সংরক্ষিত।
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" type="button" aria-label="Back to top"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-slate-900 text-white shadow-lg border border-slate-700/60 hover:bg-brand transition-all duration-300 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 cursor-pointer">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
+    <script src="assets/js/article.js"></script>
+    <script src="assets/js/samples.js"></script>
+    <script src="assets/js/photos.js"></script>
+    <script src="assets/js/feedback.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
