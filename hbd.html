@@ -3,51 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1c0b14">
+  <meta name="theme-color" content="#ffffff">
   <title>শুভ জন্মদিন, বিভা</title>
+
+  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1200px)">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Anek+Bangla:wght@300;400;600&family=Tiro+Bangla:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap">
+
   <style>
+    @font-face {
+      font-family: 'StarNews';
+      src: url('https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'StarNews';
+      src: url('https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'StarNews';
+      src: url('https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      color-scheme: dark;
-      --night: #1c0b14;
-      --dusk: #2d111f;
-      --rose: #e11d48;
-      --clay: #c0673f;
-      --flame: #ffc15e;
-      --slip: #fbeee3;
-      --mute: #cfaeb4;
-      --display: 'Galada', 'Tiro Bangla', serif;
-      --body: 'Anek Bangla', system-ui, sans-serif;
-      --letter: 'Tiro Bangla', serif;
+      color-scheme: light;
+      --artboard: #ffffff;
+      --paper-surface: #fffbf6;
+      --paper-warm: #f8eee2;
+      --ink: #221318;
+      --muted: #5c454c;
+      --rongon: #d81b43;
+      --rongon-deep: #960c29;
+      --gold: #f09d18;
+      --flame: #ffc847;
+      --clay-light: #cf794e;
+      --clay-mid: #b35c35;
+      --clay-dark: #6b2e16;
+      --font-main: 'StarNews', 'Tiro Bangla', sans-serif;
+      --font-script: 'Tiro Bangla', 'StarNews', serif;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: env(safe-area-inset-top, 0px);
-    }
-
-    body {
+    html, body {
       margin: 0;
-      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
-      background: radial-gradient(circle at 50% 0%, #2d111f 0%, var(--night) 65%);
-      color: var(--slip);
-      font: 300 1.08rem/1.8 var(--body);
-      overflow-x: hidden;
-      min-height: 100vh;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--artboard);
+      color: var(--ink);
+      font-family: var(--font-main);
+      font-weight: 700;
+      -webkit-font-smoothing: antialiased;
     }
 
     [hidden] {
       display: none !important;
     }
 
-    /* Ambient Rongon (Ixora) Blossom Layer */
-    .blossom-layer {
+    /* Blooming Rongon Only on Main Artboard */
+    .main-bloom-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -55,417 +87,747 @@
       overflow: hidden;
     }
 
-    .rongon-bloom {
+    .art-rongon {
       position: absolute;
-      background-image: url('assets/image/gallery/red.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
+      width: var(--sz, 210px);
+      aspect-ratio: 1;
       opacity: 0;
-      filter: drop-shadow(0 0 25px rgba(225, 29, 72, 0.25));
-      will-change: transform, opacity;
-      animation: gentleBlossom var(--dur, 18s) ease-in-out infinite var(--delay, 0s);
+      transform-origin: center;
+      animation: artBloom var(--dur, 16s) ease-in-out infinite var(--del, 0s);
     }
 
-    @keyframes gentleBlossom {
+    .art-rongon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    @keyframes artBloom {
       0% {
         opacity: 0;
-        transform: scale(0.65) rotate(-8deg);
+        transform: scale(0.45) rotate(-12deg);
       }
-      25% {
-        opacity: var(--max-op, 0.16);
+      28% {
+        opacity: var(--op, 0.36);
       }
-      50% {
-        opacity: var(--max-op, 0.22);
-        transform: scale(1.05) rotate(6deg);
+      60% {
+        opacity: calc(var(--op, 0.36) * 1.15);
+        transform: scale(1.06) rotate(7deg);
       }
-      75% {
-        opacity: var(--max-op, 0.14);
+      88% {
+        opacity: calc(var(--op, 0.36) * 0.55);
       }
       100% {
         opacity: 0;
-        transform: scale(0.75) rotate(-4deg);
+        transform: scale(1.16) rotate(12deg);
       }
     }
 
-    /* Particle & Petal Canvas */
-    #sky {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    main {
+    /* Mobile Frame - Strictly No Scroll */
+    .viewport-shell {
       position: relative;
-      z-index: 3;
-      padding-left: max(16px, env(safe-area-inset-left, 0px));
-      padding-right: max(16px, env(safe-area-inset-right, 0px));
-    }
-
-    section {
-      max-width: 760px;
-      margin: 0 auto;
-      padding-block: 3.8rem;
-      text-align: center;
-    }
-
-    h1, h2 {
-      font-family: var(--display);
-      font-weight: 400;
-      text-wrap: balance;
-      margin: 0;
-    }
-
-    h1 {
-      font-size: clamp(3.2rem, 13vw, 7rem);
-      line-height: 1.35;
-      color: var(--flame);
-    }
-
-    h1 span {
-      display: block;
-      color: var(--slip);
-      animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    h1 span + span {
-      color: var(--rose);
-      animation-delay: 0.35s;
-      font-size: 1.25em;
-    }
-
-    h2 {
-      font-size: clamp(2rem, 7vw, 3rem);
-      color: var(--flame);
-      line-height: 1.5;
-    }
-
-    p {
-      max-width: 34em;
-      margin: 0.6rem auto;
-    }
-
-    .sm {
-      color: var(--mute);
-      font-size: 0.95rem;
-    }
-
-    @keyframes rise {
-      from {
-        transform: translateY(24px);
-        opacity: 0;
-      }
-      to {
-        transform: none;
-        opacity: 1;
-      }
-    }
-
-    .sun {
-      width: 150px;
-      aspect-ratio: 1;
-      margin: 0 auto 1rem;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--flame) 0 12%, var(--rose) 32%, transparent 70%);
-      animation: breathe 4s ease-in-out infinite;
-    }
-
-    @keyframes breathe {
-      50% {
-        transform: scale(1.18);
-      }
-    }
-
-    .count {
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: clamp(0.8rem, 4vw, 2.2rem);
-      margin: 1.8rem 0 1rem;
-      font-variant-numeric: tabular-nums;
+      padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
     }
 
-    .count b {
-      display: block;
-      font: 600 clamp(1.8rem, 8vw, 3rem)/1.2 var(--body);
-      color: var(--flame);
+    .mobile-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      max-height: 810px;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(216, 27, 67, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 14% 88%, rgba(240, 157, 24, 0.1) 0%, transparent 48%),
+        linear-gradient(180deg, var(--paper-surface) 0%, var(--paper-warm) 100%);
+      border: 1px solid rgba(216, 27, 67, 0.16);
+      border-radius: 30px;
+      box-shadow: 0 22px 55px rgba(34, 19, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
-    /* Buttons & Controls */
-    .btn {
+    /* Header: Dots + Icon-Only Music Button */
+    .card-top {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem 0.35rem;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .step-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(34, 19, 24, 0.16);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .step-pip.active {
+      width: 20px;
+      background: var(--rongon);
+    }
+
+    .icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 27, 67, 0.22);
+      background: #ffffff;
+      color: var(--rongon);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      font: 600 1rem var(--body);
-      color: var(--slip);
-      background: var(--rose);
-      border: 0;
-      border-radius: 99px;
-      padding: 0.75rem 1.7rem;
       cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.3);
+      box-shadow: 0 5px 14px rgba(34, 19, 24, 0.08);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn:hover {
-      background: #f43f5e;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(225, 29, 72, 0.45);
+    .icon-circle:hover {
+      transform: scale(1.06);
     }
 
-    .btn:active {
-      transform: translateY(0);
+    .icon-circle.active {
+      background: var(--rongon);
+      color: #ffffff;
+      border-color: var(--rongon);
     }
 
-    .btn-ghost {
-      background: rgba(251, 238, 227, 0.08);
-      border: 1px solid rgba(251, 238, 227, 0.2);
-      box-shadow: none;
+    /* Pages */
+    .page-deck {
+      position: relative;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
 
-    .btn-ghost:hover {
-      background: rgba(251, 238, 227, 0.15);
-      box-shadow: none;
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 0.35rem 1.1rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(28px);
+      pointer-events: none;
+      transition: opacity 0.38s ease, transform 0.38s ease;
     }
 
-    button:focus-visible, a:focus-visible {
-      outline: 3px solid var(--flame);
+    .page.is-current {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .page.is-exit {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+
+    .page-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.6rem;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--rongon-deep);
+    }
+
+    .body-bold {
+      margin: 0;
+      max-width: 31ch;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .note-bold {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Page 1: Light Reflection + Name + Intro + Timer */
+    .name-light-beacon {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .beacon-halo {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 71, 0.55) 0%, rgba(240, 157, 24, 0.22) 48%, transparent 74%);
+      animation: haloPulse 3s ease-in-out infinite alternate;
+    }
+
+    .beacon-core {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--flame) 45%, var(--gold) 100%);
+      box-shadow: 0 0 26px rgba(255, 200, 71, 0.9), 0 0 48px rgba(240, 157, 24, 0.45);
+      animation: coreGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloPulse {
+      from { transform: scale(0.9); opacity: 0.7; }
+      to { transform: scale(1.16); opacity: 1; }
+    }
+
+    @keyframes coreGlow {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.08); }
+    }
+
+    .biva-heading {
+      margin: 0;
+      font-size: clamp(2.15rem, 9.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--rongon);
+    }
+
+    .timer-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.15rem;
+    }
+
+    .timer-tile {
+      background: #ffffff;
+      border: 1px solid rgba(216, 27, 67, 0.15);
+      border-radius: 14px;
+      padding: 0.5rem 0.2rem;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 14px rgba(34, 19, 24, 0.05);
+    }
+
+    .timer-tile b {
+      display: block;
+      font-size: clamp(1.28rem, 5.4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--rongon);
+    }
+
+    .timer-tile small {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Right-Aligned Icon-Only Transition Buttons (No Arrows) */
+    .dock-right {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 0.35rem;
+    }
+
+    .dock-center {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      padding-top: 0.35rem;
+    }
+
+    .go-icon-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 0;
+      background: linear-gradient(135deg, var(--rongon) 0%, var(--rongon-deep) 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(216, 27, 67, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .go-icon-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 13px 26px rgba(216, 27, 67, 0.38);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--gold);
       outline-offset: 3px;
     }
 
-    /* Potter's Wheel */
-    #pot {
-      width: min(100%, 420px);
+    /* Page 2: Clay Kolshi with Flower Garland */
+    #kolshiCanvas {
+      width: min(100%, 225px);
       aspect-ratio: 1;
       touch-action: manipulation;
       cursor: pointer;
     }
 
-    /* News Audio Broadcast Card */
-    .broadcast-card {
-      background: rgba(45, 17, 31, 0.65);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 193, 94, 0.18);
-      border-radius: 18px;
-      padding: 1.8rem 1.4rem;
-      margin-top: 1.5rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .on-air {
+    .small-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 27, 67, 0.24);
+      background: #ffffff;
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--flame);
-      background: rgba(255, 193, 94, 0.12);
-      padding: 0.25rem 0.85rem;
-      border-radius: 99px;
-      margin-bottom: 0.8rem;
-    }
-
-    .on-air-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--rose);
-      box-shadow: 0 0 8px var(--rose);
-    }
-
-    .on-air.playing .on-air-dot {
-      animation: pulseDot 1s infinite alternate;
-    }
-
-    @keyframes pulseDot {
-      to {
-        transform: scale(1.4);
-        opacity: 0.5;
-      }
-    }
-
-    #wave {
-      width: 100%;
-      height: 110px;
-      display: block;
-      margin: 1rem 0 1.2rem;
-    }
-
-    .audio-controls {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 19, 24, 0.06);
     }
 
-    .audio-status {
-      font-size: 0.88rem;
-      color: var(--mute);
-      margin-top: 0.7rem;
-      min-height: 1.4em;
-    }
-
-    /* Letter Paper */
-    .paper {
-      background: var(--slip);
-      color: var(--dusk);
-      font-family: var(--letter);
-      text-align: left;
-      padding: clamp(1.4rem, 6vw, 3rem);
-      border-radius: 4px;
-      transform: rotate(-1deg);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      margin-top: 1.5rem;
-    }
-
-    .paper p {
-      margin: 0 0 1rem;
-    }
-
-    .paper .sign {
-      text-align: right;
-      margin: 0;
-      font-family: var(--display);
-      font-size: 1.5rem;
-      color: var(--rose);
-    }
-
-    /* Lamps */
-    .lamps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.5rem;
-      margin: 2rem 0;
-    }
-
-    @media (max-width: 560px) {
-      .lamps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .lamp {
-      background: none;
-      border: 0;
-      border-radius: 14px;
-      padding: 0.6rem;
+    /* Page 3: Realistic TV Set + Headline + Ticker + Icon Controls */
+    .tv-set {
+      width: 100%;
+      max-width: 348px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      font: 600 1rem var(--body);
-      color: var(--mute);
-      cursor: pointer;
-      transition: color 0.3s ease;
     }
 
-    .flame {
-      width: 22px;
-      height: 38px;
-      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-      background: radial-gradient(circle at 50% 75%, #fff 0 12%, var(--flame) 35%, var(--rose));
-      opacity: 0;
-      transform: scale(0.2);
-      transform-origin: bottom;
-      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .tv-legs {
+      width: 72%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px;
+      margin-bottom: -4px;
+      z-index: 1;
     }
 
-    .diya {
-      width: 84px;
-      height: 38px;
-      border-radius: 6px 6px 50% 50% / 6px 6px 100% 100%;
-      background: linear-gradient(var(--clay), #7d3a22);
-      border-top: 4px solid #e08a5c;
-      margin-bottom: 0.4rem;
+    .tv-leg {
+      width: 10px;
+      height: 14px;
+      background: linear-gradient(180deg, #4b3832, #241916);
+      border-radius: 4px 4px 0 0;
     }
 
-    .lamp[aria-pressed="true"] {
-      color: var(--slip);
+    .tv-cabinet {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(155deg, #573d33 0%, #38251e 55%, #231612 100%);
+      border-radius: 22px;
+      padding: 10px;
+      border: 2px solid #6e4e42;
+      box-shadow: 0 16px 32px rgba(34, 19, 24, 0.24), inset 0 2px 3px rgba(255, 226, 195, 0.2);
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      gap: 9px;
+      align-items: stretch;
     }
 
-    .lamp[aria-pressed="true"] .flame {
-      opacity: 1;
-      transform: none;
-      box-shadow: 0 0 35px 12px rgba(255, 193, 94, 0.45);
-      animation: flick 0.5s infinite alternate;
+    .tv-screen-glass {
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, #1c3b42 0%, #091316 88%);
+      border-radius: 14px;
+      padding: 8px 8px 6px;
+      border: 3px solid #151110;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 156px;
+      overflow: hidden;
     }
 
-    @keyframes flick {
-      to {
-        transform: scale(0.9, 1.08) rotate(3deg);
-      }
+    .tv-screen-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 42%);
+      pointer-events: none;
     }
 
-    .wish {
-      min-height: 5.5em;
-      font-family: var(--letter);
-      font-size: 1.2rem;
+    .tv-screen-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
     }
 
-    .final {
-      font-family: var(--display);
-      font-size: clamp(1.8rem, 7vw, 2.8rem);
+    .tv-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
       color: var(--flame);
-      line-height: 1.6;
     }
 
-    /* Floating Ambient Music Control */
-    .ambient-pill {
-      position: fixed;
-      bottom: max(18px, env(safe-area-inset-bottom, 18px));
-      right: max(18px, env(safe-area-inset-right, 18px));
-      z-index: 20;
+    .tv-live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 99px;
-      background: rgba(45, 17, 31, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 193, 94, 0.3);
-      color: var(--slip);
-      font: 400 0.9rem var(--body);
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      gap: 4px;
+      background: rgba(216, 27, 67, 0.85);
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
-    .ambient-pill:hover {
-      border-color: var(--flame);
+    .tv-live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .tv-news-head {
+      margin: 3px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff8eb;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    #tvScope {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+
+    .tv-crawl {
+      width: 100%;
+      background: var(--rongon);
+      color: #ffffff;
+      border-radius: 5px;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 2px 0;
+      margin-top: 4px;
+    }
+
+    .tv-crawl-run {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 0.74rem;
+      font-weight: 700;
+      animation: crawlMove 12s linear infinite;
+    }
+
+    @keyframes crawlMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .tv-side-panel {
+      background: #241713;
+      border-radius: 12px;
+      padding: 8px 4px;
+      border: 1px solid rgba(255, 215, 175, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tv-dial {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d6b492, #6e4f3a);
+      border: 2px solid #160e0c;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .tv-speaker-grills {
+      width: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tv-speaker-grills span {
+      display: block;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 224, 192, 0.25);
+    }
+
+    .tv-media-btns {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.55rem;
+    }
+
+    /* Page 4: Burned & Folded Letter with Calligraphy + Flame Behind */
+    .scroll-letter-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 22px;
+    }
+
+    .flame-behind {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 34px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .flame-behind::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 71, 0.62) 0%, rgba(216, 27, 67, 0.16) 52%, transparent 76%);
+    }
+
+    .flame-behind::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 28px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 75%, #ffffff 0 18%, var(--flame) 48%, var(--rongon) 100%);
+      box-shadow: 0 0 18px rgba(255, 200, 71, 0.95);
+      animation: flameWobble 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameWobble {
+      from { transform: translateX(-50%) scale(0.93, 1.05) rotate(-2.5deg); }
+      to { transform: translateX(-50%) scale(1.06, 0.94) rotate(2.5deg); }
+    }
+
+    .charred-folded-letter {
+      position: relative;
+      z-index: 2;
+      background:
+        /* Center fold crease */
+        linear-gradient(90deg, transparent 47.5%, rgba(82, 42, 18, 0.16) 49.8%, rgba(255, 251, 242, 0.55) 50.3%, rgba(82, 42, 18, 0.14) 52.5%, transparent 55%),
+        /* Charred corners & edges */
+        radial-gradient(circle at 0% 0%, rgba(36, 12, 4, 0.82) 0%, rgba(74, 24, 9, 0.35) 14%, transparent 26%),
+        radial-gradient(circle at 100% 0%, rgba(36, 12, 4, 0.8) 0%, rgba(74, 24, 9, 0.32) 13%, transparent 25%),
+        radial-gradient(circle at 0% 100%, rgba(32, 10, 4, 0.86) 0%, rgba(74, 24, 9, 0.38) 15%, transparent 28%),
+        radial-gradient(circle at 100% 100%, rgba(36, 12, 4, 0.82) 0%, rgba(74, 24, 9, 0.35) 14%, transparent 26%),
+        linear-gradient(180deg, #f6e7c6 0%, #edd7ab 55%, #dec08a 100%);
+      color: #26140c;
+      font-family: var(--font-script);
+      font-style: italic;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 14px 18px 12px 16px;
+      border: 1.5px solid rgba(52, 20, 8, 0.55);
+      box-shadow: inset 0 0 22px rgba(72, 26, 9, 0.38), 0 12px 24px rgba(34, 19, 24, 0.15);
+    }
+
+    .charred-folded-letter p {
+      margin: 0 0 0.44rem;
+      font-size: 0.88rem;
+      line-height: 1.48;
+    }
+
+    .charred-folded-letter p:last-child {
+      margin-bottom: 0;
+      text-align: right;
+      font-style: normal;
+      color: var(--rongon-deep);
+      font-size: 0.96rem;
+    }
+
+    /* Page 5: Four Lamps - Hidden Name & Light Before Click */
+    .diya-four {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    .diya-unit {
+      background: #ffffff;
+      border: 1px solid rgba(216, 27, 67, 0.16);
+      border-radius: 16px;
+      padding: 0.65rem 0.45rem;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(34, 19, 24, 0.05);
+      transition: transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .diya-unit:hover {
       transform: translateY(-2px);
     }
 
-    .bars {
+    .diya-wick-flame {
+      width: 15px;
+      height: 25px;
+      margin-bottom: 0.15rem;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 75%, #ffffff 0 18%, var(--flame) 48%, var(--rongon) 100%);
+      opacity: 0;
+      transform: scale(0.2);
+      transform-origin: bottom;
+      transition: 0.35s ease;
+    }
+
+    .diya-vessel {
+      width: 56px;
+      height: 23px;
+      border-radius: 4px 4px 50% 50% / 4px 4px 100% 100%;
+      background: linear-gradient(180deg, var(--clay-light) 0%, var(--clay-mid) 58%, var(--clay-dark) 100%);
+      border-top: 3px solid #eb9d73;
+    }
+
+    .diya-title {
+      margin-top: 0.32rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--rongon-deep);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .diya-unit.lit {
+      border-color: var(--gold);
+      background: #fff9eb;
+    }
+
+    .diya-unit.lit .diya-wick-flame {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 18px rgba(255, 200, 71, 0.85);
+      animation: flameWobble 0.45s ease-in-out infinite alternate;
+    }
+
+    .diya-unit.lit .diya-title {
+      opacity: 1;
+      transform: none;
+    }
+
+    .wish-slot {
+      width: 100%;
+      min-height: 3.5rem;
+      background: #ffffff;
+      border: 1px solid rgba(216, 27, 67, 0.16);
+      border-radius: 14px;
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* Rongon Button Trigger */
+    .rongon-trigger-btn {
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
       display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 14px;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(216, 27, 67, 0.28));
+      transition: transform 0.22s ease;
     }
 
-    .bars span {
-      width: 3px;
-      height: 5px;
-      background: var(--flame);
-      border-radius: 2px;
-      transition: height 0.2s ease;
+    .rongon-trigger-btn:hover {
+      transform: scale(1.08) rotate(5deg);
     }
 
-    .ambient-pill[data-playing="true"] .bars span:nth-child(1) {
-      animation: eq 0.9s ease-in-out infinite alternate;
-    }
-    .ambient-pill[data-playing="true"] .bars span:nth-child(2) {
-      animation: eq 0.6s ease-in-out infinite alternate 0.2s;
-    }
-    .ambient-pill[data-playing="true"] .bars span:nth-child(3) {
-      animation: eq 0.8s ease-in-out infinite alternate 0.4s;
+    /* Page 6: Blooming Rongon Finale + Final Wish (No Extra Line) */
+    .finale-flower-box {
+      width: 185px;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    @keyframes eq {
-      0% { height: 4px; }
-      100% { height: 14px; }
+    .blooming-finale {
+      width: 175px;
+      height: 175px;
+      animation: finalePop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes finalePop {
+      0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-24deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.08) rotate(6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .ending-wish {
+      margin: 0;
+      font-size: clamp(1.38rem, 6vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--rongon);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -478,586 +840,700 @@
 </head>
 <body>
 
-  <!-- Background Softly Blooming Rongon Flowers -->
-  <div class="blossom-layer" id="blossomLayer" aria-hidden="true"></div>
+  <!-- Blooming Rongon Flowers Only on Main Interface -->
+  <div class="main-bloom-layer" id="mainBloomLayer" aria-hidden="true"></div>
 
-  <!-- Sparks & Petals Canvas -->
-  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="viewport-shell">
+    <div class="mobile-card" role="application">
+      <header class="card-top">
+        <div class="step-row" id="stepRow" aria-hidden="true"></div>
+        <button class="icon-circle" id="musicToggle" type="button" aria-label="আবহ সঙ্গীত" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+          </svg>
+        </button>
+      </header>
 
-  <!-- Floating Ambient Melody Toggle -->
-  <button class="ambient-pill" id="ambientToggle" type="button" data-playing="false" aria-label="আবহে জন্মদিনের সুর চালু বা বন্ধ করুন">
-    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span id="ambientLabel">আবহ সুর চালু করুন</span>
-  </button>
+      <div class="page-deck">
+        <!-- Page 1: Light Reflection + Name + Intro + Timer -->
+        <section class="page is-current" data-page="0">
+          <div class="page-body">
+            <div class="name-light-beacon" aria-hidden="true">
+              <div class="beacon-halo"></div>
+              <div class="beacon-core"></div>
+            </div>
+            <h1 class="biva-heading">বিভা</h1>
+            <p class="body-bold">বিভা মানে আলো, দীপ্তি। যে আলো কখনো কণ্ঠে, কখনো কলমে, কখনো কাদামাটিতে ধরা দেয়, আজকের আয়োজন তাকে ঘিরেই।</p>
+            <div class="timer-grid" id="timerGrid"></div>
+            <p class="note-bold" id="timerSub">১৪ ডিসেম্বর</p>
+          </div>
+          <div class="dock-right">
+            <!-- Paint Brush Icon -->
+            <button class="go-icon-btn" type="button" data-go="1" aria-label="পরবর্তী">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.71 4.63l-1.34-1.34c-.39-.39-1.02-.39-1.41 0L9 12.25 11.75 15l8.96-8.96c.39-.39.39-1.02 0-1.41zM7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+        </section>
 
-  <main>
-    <section>
-      <div class="sun" aria-hidden="true"></div>
-      <h1><span>শুভ জন্মদিন</span><span>বিভা</span></h1>
-      <p>বিভা মানে আলো। তোমার সেই আলো কখনো কণ্ঠে শোনা যায়, কখনো লেখায় পড়া যায়, কখনো আবার মাটির গায়ে ছুঁয়ে দেখা যায়।</p>
-      <div class="count" id="count" aria-label="জন্মদিনের বাকি সময়"></div>
-      <p class="sm" id="when">১৪ ডিসেম্বরের অপেক্ষায়</p>
-    </section>
+        <!-- Page 2: Natural Clay Kolshi + Flower Garland -->
+        <section class="page" data-page="1">
+          <div class="page-body">
+            <h2 class="page-title">মাটি থেকে অবয়ব</h2>
+            <p class="body-bold">ঘুরন্ত চাকার ছন্দে নরম কাদা যখন ধীরে ধীরে নিজের রূপ খুঁজে নেয়, সেখানেই লুকিয়ে থাকে সৃষ্টির নীরব সৌন্দর্য।</p>
+            <canvas id="kolshiCanvas" width="840" height="840"></canvas>
+            <button class="small-icon-btn" id="reKolshiBtn" type="button" aria-label="পুনরায়">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </button>
+          </div>
+          <div class="dock-right">
+            <!-- Newspaper Icon -->
+            <button class="go-icon-btn" type="button" data-go="2" aria-label="সংবাদ">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 5v14H5V5h14m1.1-2H3.9c-.5 0-.9.4-.9.9v16.2c0 .4.4.9.9.9h16.2c.4 0 .9-.5.9-.9V3.9c0-.5-.5-.9-.9-.9zM7 7h10v2H7V7zm0 4h5v6H7v-6zm7 0h3v2h-3v-2zm0 4h3v2h-3v-2z"/>
+              </svg>
+            </button>
+          </div>
+        </section>
 
-    <section>
-      <h2>মাটি থেকে অবয়ব</h2>
-      <p>একদলা কাদা, একটা ঘুরন্ত চাকা, আর একটু ধৈর্য। বাকিটা তো তুমিই ভালো জানো। তবু আজ তোমার জন্য একটা কলস গড়ে দিলাম।</p>
-      <canvas id="pot" width="840" height="840" role="img" aria-label="কুমারের চাকায় ঘুরতে থাকা মাটির কলস"></canvas><br>
-      <button class="btn" id="shape" type="button">নতুন করে গড়ি</button>
-    </section>
+        <!-- Page 3: Realistic TV Set + Headline + Ticker + Icon Controls -->
+        <section class="page" data-page="2">
+          <div class="page-body">
+            <h2 class="page-title">আজকের বিশেষ সংবাদ</h2>
+            <p class="body-bold">প্রতিদিন তোমার কণ্ঠে বহু শ্রোতার কাছে খবর পৌঁছে যায়; আজ সেই কণ্ঠ আর তোমার নামেই হোক বিশেষ সংবাদ।</p>
 
-    <section>
-      <h2>আজকের বিশেষ সংবাদ</h2>
-      <p>রোজ তো অন্যদের খবর শোনাও। আজ নাহয় নিজেরটা শোনো।</p>
+            <div class="tv-set">
+              <div class="tv-legs" aria-hidden="true">
+                <span class="tv-leg"></span>
+                <span class="tv-leg"></span>
+              </div>
+              <div class="tv-cabinet">
+                <div class="tv-screen-glass">
+                  <div class="tv-top-bar">
+                    <span class="tv-live-pill">বিশেষ</span>
+                    <span>১৪ ডিসেম্বর</span>
+                  </div>
+                  <p class="tv-news-head">আজ ভয়েস আর্টিস্ট সাইমা বিভার জন্মদিন</p>
+                  <audio id="newsClip" src="assets/audio/birthday26.mp3" preload="metadata"></audio>
+                  <canvas id="tvScope"></canvas>
+                  <div class="tv-crawl">
+                    <span class="tv-crawl-run">★ বিশেষ বুলেটিন: আজ ভয়েস আর্টিস্ট সাইমা বিভার জন্মদিন ★ কণ্ঠে, কলমে ও সৃজনে নতুন আলোর শুভেচ্ছা ★</span>
+                  </div>
+                </div>
+                <div class="tv-side-panel" aria-hidden="true">
+                  <div class="tv-dial"></div>
+                  <div class="tv-dial"></div>
+                  <div class="tv-speaker-grills">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
 
-      <div class="broadcast-card">
-        <div class="on-air" id="onAirBadge">
-          <span class="on-air-dot"></span>
-          <span>বিশেষ বুলেটিন</span>
-        </div>
-        <p class="final">আজ ভয়েস আর্টিস্ট সাইমা বিভার জন্মদিন!</p>
+              <div class="tv-media-btns">
+                <button class="icon-circle" id="tvToggleBtn" type="button" aria-label="প্লে বা বিরতি" aria-pressed="false">
+                  <svg id="tvToggleSvg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </button>
+                <button class="icon-circle" id="tvStopBtn" type="button" aria-label="বন্ধ">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="dock-right">
+            <!-- Postbox Icon -->
+            <button class="go-icon-btn" type="button" data-go="3" aria-label="চিঠি">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 6h-3V3h-2v3H8c-2.21 0-4 1.79-4 4v10h4v-2h8v2h4V10c0-2.21-1.79-4-4-4zm-9 7H7v-2h3v2zm8 3h-5v-2h5v2z"/>
+              </svg>
+            </button>
+          </div>
+        </section>
 
-        <!-- Hidden Native Audio Element for News Clip -->
-        <audio id="newsAudio" src="assets/audio/birthday26.mp3" preload="metadata"></audio>
+        <!-- Page 4: Charred & Folded Letter with Calligraphy + Flame Behind -->
+        <section class="page" data-page="3">
+          <div class="page-body">
+            <h2 class="page-title">তোমার জন্য দুটো কথা</h2>
+            <div class="scroll-letter-wrap">
+              <div class="flame-behind" aria-hidden="true"></div>
+              <div class="charred-folded-letter">
+                <p>প্রিয় বিভা,</p>
+                <p>জীবনের এত ক্লান্তির মাঝেও দেখো আরও একটা বছর গত হলো, মানে নতুন কিছুর অপেক্ষায়।</p>
+                <p>নতুন ভোর, নতুন আলো... আরও এক নতুন তোমার সঙ্গী হোক।</p>
+                <p>ব্যস্ততার ভিড়ে নিজের যত্ন নিতে ভুলো না। যা ভালোবেসে করছ, তা ভালোবেসেই করে যেও। নতুন বছরটা তোমার হাসিখুশিতে কাটুক।</p>
+                <p>অনেক শুভকামনা</p>
+              </div>
+            </div>
+          </div>
+          <div class="dock-right">
+            <!-- Clear Gift Box Icon -->
+            <button class="go-icon-btn" type="button" data-go="4" aria-label="প্রদীপ">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20 7h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.97.54-2.5 1.35L12 5.05l-.5-.7C10.97 3.54 10.05 3 9 3c-1.66 0-3 1.34-3 3 0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V9c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 5c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 14H4v-2h16v2zm0-5H4V9h5.08L7 12.08 8.42 13.5 12 9.92l3.58 3.58L17 12.08 14.92 9H20v5z"/>
+              </svg>
+            </button>
+          </div>
+        </section>
 
-        <canvas id="wave" aria-hidden="true"></canvas>
+        <!-- Page 5: Four Lamps + Rongon Flower Trigger Button -->
+        <section class="page" data-page="4">
+          <div class="page-body">
+            <h2 class="page-title">চারটি প্রদীপ, চারটি শুভেচ্ছা</h2>
+            <div class="diya-four">
+              <button class="diya-unit" type="button" data-wish="তোমার কণ্ঠ আরও অনেক মানুষের চেনা হয়ে উঠুক।">
+                <span class="diya-wick-flame" aria-hidden="true"></span>
+                <span class="diya-vessel" aria-hidden="true"></span>
+                <span class="diya-title">কণ্ঠ</span>
+              </button>
+              <button class="diya-unit" type="button" data-wish="লেখা যেন না থামে। একদিন লেখাগুলো মলাটবন্দি করে নিও। নীলক্ষেতের মোড়ে দাঁড়িয়ে কোনো এক পথিক তা হাতে নিয়ে স্মৃতিচারণ করবে না হয়!">
+                <span class="diya-wick-flame" aria-hidden="true"></span>
+                <span class="diya-vessel" aria-hidden="true"></span>
+                <span class="diya-title">কলম</span>
+              </button>
+              <button class="diya-unit" type="button" data-wish="যেমনটা ভাবো, মাটি যেন ঠিক তেমন করেই গড়ে ওঠে। একদিন হোক তোমার নিজের প্রদর্শনী।">
+                <span class="diya-wick-flame" aria-hidden="true"></span>
+                <span class="diya-vessel" aria-hidden="true"></span>
+                <span class="diya-title">মাটি</span>
+              </button>
+              <button class="diya-unit" type="button" data-wish="তোমাকে দেখে নতুন লিখিয়েরা সাহস পাক।">
+                <span class="diya-wick-flame" aria-hidden="true"></span>
+                <span class="diya-vessel" aria-hidden="true"></span>
+                <span class="diya-title">নেতৃত্ব</span>
+              </button>
+            </div>
+            <div class="wish-slot" id="wishSlot"></div>
+          </div>
+          <div class="dock-right" id="rongonGoDock" hidden>
+            <button class="rongon-trigger-btn" id="rongonNextBtn" type="button" data-go="5" aria-label="শেষ"></button>
+          </div>
+        </section>
 
-        <div class="audio-controls">
-          <button class="btn" id="newsPlayBtn" type="button" aria-pressed="false">
-            <span id="newsPlayIcon">▶</span>
-            <span id="newsPlayText">সংবাদ শুনুন</span>
-          </button>
-          <button class="btn btn-ghost" id="newsStopBtn" type="button">
-            <span>■</span>
-            <span>বন্ধ করুন</span>
-          </button>
-        </div>
-        <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+        <!-- Page 6: Blooming Rongon Finale + Center Paint Brush Retry -->
+        <section class="page" data-page="5">
+          <div class="page-body">
+            <div class="finale-flower-box" id="finaleFlowerBox"></div>
+            <p class="ending-wish">শুভ জন্মদিন, বিভা<br>রঙিন আর আলোকিত হোক প্রতিটি দিন</p>
+          </div>
+          <div class="dock-center">
+            <button class="go-icon-btn" type="button" data-go="0" aria-label="শুরু">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.71 4.63l-1.34-1.34c-.39-.39-1.02-.39-1.41 0L9 12.25 11.75 15l8.96-8.96c.39-.39.39-1.02 0-1.41zM7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+        </section>
       </div>
-    </section>
-
-    <section>
-      <h2>তোমার জন্য দুটো কথা</h2>
-      <div class="paper">
-        <p>প্রিয় বিভা,</p>
-        <p>জীবনের এত ক্লান্তির মাঝেও দেখো আরও একটা বছর গত হলো, মানে নতুন কিছুর অপেক্ষায়।</p>
-        <p>নতুন ভোর, নতুন আলো... আরও এক নতুন তোমার সঙ্গী হোক।</p>
-        <p>ব্যস্ততার ভিড়ে নিজের যত্ন নিতে ভুলো না। যা ভালোবেসে করছ, তা ভালোবেসেই করে যেও। নতুন বছরটা তোমার হাসিখুশিতে কাটুক।</p>
-        <p class="sign">অনেক শুভকামনা</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>চারটি প্রদীপ, চারটি শুভেচ্ছা</h2>
-      <p>একটা একটা করে জ্বালিয়ে দাও।</p>
-      <div class="lamps">
-        <button class="lamp" type="button" aria-pressed="false" data-w="তোমার কণ্ঠ আরও অনেক মানুষের চেনা হয়ে উঠুক।"><span class="flame"></span><span class="diya"></span>কণ্ঠ</button>
-        <button class="lamp" type="button" aria-pressed="false" data-w="লেখা যেন না থামে। একদিন লেখাগুলো মলাটবন্দি করে নিও। নীলক্ষেতের মোড়ে দাঁড়িয়ে কোনো এক পথিক তা হাতে নিয়ে স্মৃতিচারণ করবে না হয়!"><span class="flame"></span><span class="diya"></span>কলম</button>
-        <button class="lamp" type="button" aria-pressed="false" data-w="যেমনটা ভাবো, মাটি যেন ঠিক তেমন করেই গড়ে ওঠে। একদিন হোক তোমার নিজের প্রদর্শনী।"><span class="flame"></span><span class="diya"></span>মাটি</button>
-        <button class="lamp" type="button" aria-pressed="false" data-w="তোমাকে দেখে নতুন লিখিয়েরা সাহস পাক।"><span class="flame"></span><span class="diya"></span>নেতৃত্ব</button>
-      </div>
-      <p class="wish" id="wish" aria-live="polite">প্রতিটি প্রদীপে লুকিয়ে আছে একটি করে শুভেচ্ছা।</p>
-      <p class="final" id="final" hidden>চারদিক আলো হয়ে গেল। <br> শুভ জন্মদিন, বিভা!</p>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script>
     (() => {
       const $ = (s) => document.querySelector(s);
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const bn = (n) => String(n).padStart(2, '0').replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bnDigits = (n) => String(Math.floor(n)).padStart(2, '0').replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
       /* -----------------------------------------------------------
-       * 1. Countdown Timer (Dhaka Time UTC+6)
-       * ----------------------------------------------------------- */
-      function tick() {
+         Rongon (Ixora) Blossom SVG
+      ----------------------------------------------------------- */
+      function buildRongonSvg(id) {
+        const heads = [
+          { cx: 100, cy: 56, r: 22 },
+          { cx: 138, cy: 80, r: 21 },
+          { cx: 140, cy: 118, r: 22 },
+          { cx: 110, cy: 144, r: 21 },
+          { cx: 72, cy: 134, r: 21 },
+          { cx: 58, cy: 96, r: 20 },
+          { cx: 100, cy: 100, r: 24 }
+        ];
+
+        const florets = heads
+          .map((h) => {
+            const petals = [0, 90, 180, 270]
+              .map((deg) => {
+                const rad = (deg * Math.PI) / 180;
+                const px = (h.cx + Math.cos(rad) * (h.r * 0.56)).toFixed(1);
+                const py = (h.cy + Math.sin(rad) * (h.r * 0.56)).toFixed(1);
+                return `<ellipse cx="${px}" cy="${py}" rx="${(h.r * 0.52).toFixed(1)}" ry="${(h.r * 0.36).toFixed(1)}" transform="rotate(${deg} ${px} ${py})" fill="url(#rg-${id})" />`;
+              })
+              .join('');
+
+            return `
+              <g>
+                ${petals}
+                <circle cx="${h.cx}" cy="${h.cy}" r="${(h.r * 0.2).toFixed(1)}" fill="#ffc847" />
+                <circle cx="${h.cx}" cy="${h.cy}" r="${(h.r * 0.08).toFixed(1)}" fill="#fffaf0" />
+              </g>
+            `;
+          })
+          .join('');
+
+        return `
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="rg-${id}" cx="38%" cy="35%" r="72%">
+                <stop offset="0%" stop-color="#ff5c77" />
+                <stop offset="56%" stop-color="#d81b43" />
+                <stop offset="100%" stop-color="#880e26" />
+              </radialGradient>
+              <linearGradient id="lg-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4d7c0f" />
+                <stop offset="100%" stop-color="#166534" />
+              </linearGradient>
+            </defs>
+            <path d="M 100 112 Q 96 156 108 190" stroke="#3f6212" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M 102 152 Q 64 142 50 164 Q 76 172 102 152 Z" fill="url(#lg-${id})" opacity="0.85" />
+            <path d="M 103 162 Q 142 154 154 176 Q 126 182 103 162 Z" fill="url(#lg-${id})" opacity="0.85" />
+            ${florets}
+          </svg>
+        `;
+      }
+
+      /* Main Artboard Blooming Flowers Only */
+      (() => {
+        const layer = $('#mainBloomLayer');
+        const spots = [
+          { top: '4%', left: '4%', sz: 200, dur: 16, del: 0, op: 0.36 },
+          { top: '9%', right: '5%', sz: 225, dur: 19, del: 3, op: 0.32 },
+          { top: '46%', left: '2%', sz: 205, dur: 17, del: 6, op: 0.34 },
+          { top: '52%', right: '3%', sz: 235, dur: 20, del: 2, op: 0.3 },
+          { bottom: '5%', left: '6%', sz: 215, dur: 18, del: 5, op: 0.36 },
+          { bottom: '8%', right: '6%', sz: 190, dur: 15, del: 8, op: 0.35 }
+        ];
+        spots.forEach((s, i) => {
+          const div = document.createElement('div');
+          div.className = 'art-rongon';
+          div.style.setProperty('--sz', `${s.sz}px`);
+          div.style.setProperty('--dur', `${s.dur}s`);
+          div.style.setProperty('--del', `${s.del}s`);
+          div.style.setProperty('--op', s.op);
+          if (s.top) div.style.top = s.top;
+          if (s.bottom) div.style.bottom = s.bottom;
+          if (s.left) div.style.left = s.left;
+          if (s.right) div.style.right = s.right;
+          div.innerHTML = buildRongonSvg(`art-${i}`);
+          layer.appendChild(div);
+        });
+        $('#rongonNextBtn').innerHTML = buildRongonSvg('btn-rongon');
+      })();
+
+      function runFinaleBloom() {
+        const box = $('#finaleFlowerBox');
+        box.innerHTML = `<div class="blooming-finale">${buildRongonSvg('end-rongon')}</div>`;
+      }
+
+      /* -----------------------------------------------------------
+         Page Navigation
+      ----------------------------------------------------------- */
+      const pages = $$('.page');
+      const stepRow = $('#stepRow');
+      let curPage = 0;
+
+      pages.forEach((_, i) => {
+        const pip = document.createElement('span');
+        pip.className = 'step-pip' + (i === 0 ? ' active' : '');
+        stepRow.appendChild(pip);
+      });
+      const pips = $$('.step-pip');
+
+      function openPage(target) {
+        if (target === curPage || target < 0 || target >= pages.length) return;
+        const prevEl = pages[curPage];
+        const nextEl = pages[target];
+
+        prevEl.classList.remove('is-current');
+        prevEl.classList.add('is-exit');
+        setTimeout(() => prevEl.classList.remove('is-exit'), 400);
+
+        nextEl.classList.add('is-current');
+        curPage = target;
+        pips.forEach((p, idx) => p.classList.toggle('active', idx === curPage));
+
+        if (curPage === 1) {
+          kolshiGrow = reduced ? 1 : 0;
+        }
+        if (curPage === 5) {
+          runFinaleBloom();
+        }
+      }
+
+      $$('[data-go]').forEach((btn) => {
+        btn.addEventListener('click', () => openPage(Number(btn.dataset.go)));
+      });
+
+      /* -----------------------------------------------------------
+         Countdown Timer (Dhaka UTC+6)
+      ----------------------------------------------------------- */
+      function tickClock() {
         const now = Date.now();
-        const y = new Date(now + 216e5).getUTCFullYear();
-        let start = Date.UTC(y, 11, 14) - 216e5;
-        if (now >= start + 864e5) start = Date.UTC(y + 1, 11, 14) - 216e5;
-        const left = start - now;
-        if (left <= 0) {
-          $('#count').innerHTML = '';
-          $('#when').textContent = 'আজ ১৪ ডিসেম্বর। দিনটা শুধুই তোমার!';
+        const yr = new Date(now + 216e5).getUTCFullYear();
+        let start = Date.UTC(yr, 11, 14) - 216e5;
+        if (now >= start + 864e5) start = Date.UTC(yr + 1, 11, 14) - 216e5;
+        const rem = start - now;
+
+        if (rem <= 0) {
+          $('#timerGrid').innerHTML = '';
+          $('#timerSub').textContent = 'আজ ১৪ ডিসেম্বর';
           return;
         }
-        const s = Math.floor(left / 1000);
-        $('#count').innerHTML = [
-          [s / 86400, 'দিন'],
-          [(s / 3600) % 24, 'ঘণ্টা'],
-          [(s / 60) % 60, 'মিনিট'],
-          [s % 60, 'সেকেন্ড']
-        ]
-          .map(([v, l]) => `<div><b>${bn(Math.floor(v))}</b>${l}</div>`)
+
+        const sec = Math.floor(rem / 1000);
+        const items = [
+          [sec / 86400, 'দিন'],
+          [(sec / 3600) % 24, 'ঘণ্টা'],
+          [(sec / 60) % 60, 'মিনিট'],
+          [sec % 60, 'সেকেন্ড']
+        ];
+        $('#timerGrid').innerHTML = items
+          .map(([val, lbl]) => `<div class="timer-tile"><b>${bnDigits(val)}</b><small>${lbl}</small></div>`)
           .join('');
       }
-      tick();
-      setInterval(tick, 1000);
+      tickClock();
+      setInterval(tickClock, 1000);
 
       /* -----------------------------------------------------------
-       * 2. Ambient Rongon Flower Blossoms (assets/image/gallery/red.png)
-       * ----------------------------------------------------------- */
-      function initRongonBlossoms() {
-        if (still) return;
-        const layer = $('#blossomLayer');
-        // Preload check so broken image icons never appear
-        const probe = new Image();
-        probe.src = 'assets/image/gallery/red.png';
-        probe.onload = () => {
-          const spots = [
-            { top: '6%', left: '5%', size: 150, dur: 19, delay: 0, op: 0.16 },
-            { top: '18%', right: '6%', size: 190, dur: 23, delay: 4, op: 0.14 },
-            { top: '44%', left: '3%', size: 170, dur: 21, delay: 8, op: 0.15 },
-            { top: '58%', right: '4%', size: 210, dur: 25, delay: 2, op: 0.13 },
-            { top: '80%', left: '8%', size: 165, dur: 20, delay: 6, op: 0.16 },
-            { top: '86%', right: '10%', size: 145, dur: 18, delay: 10, op: 0.15 }
-          ];
+         Natural Clay Kolshi + Flower Garland
+      ----------------------------------------------------------- */
+      const kolshi = $('#kolshiCanvas');
+      const kCtx = kolshi.getContext('2d');
+      let kolshiGrow = reduced ? 1 : 0;
 
-          spots.forEach((sp) => {
-            const el = document.createElement('div');
-            el.className = 'rongon-bloom';
-            el.style.width = `${sp.size}px`;
-            el.style.height = `${sp.size}px`;
-            if (sp.top) el.style.top = sp.top;
-            if (sp.left) el.style.left = sp.left;
-            if (sp.right) el.style.right = sp.right;
-            el.style.setProperty('--dur', `${sp.dur}s`);
-            el.style.setProperty('--delay', `${sp.delay}s`);
-            el.style.setProperty('--max-op', sp.op);
-            layer.appendChild(el);
-          });
-        };
-      }
-      initRongonBlossoms();
-
-      /* -----------------------------------------------------------
-       * 3. Floating Sparks & Petals Canvas
-       * ----------------------------------------------------------- */
-      const sky = $('#sky');
-      const sx = sky.getContext('2d');
-      let W, H, bits = [];
-
-      function size() {
-        W = sky.width = innerWidth;
-        H = sky.height = innerHeight;
-      }
-      size();
-      addEventListener('resize', size);
-
-      for (let i = 0; i < 34; i++) {
-        bits.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 1 + Math.random() * 2,
-          v: -(0.15 + Math.random() * 0.4),
-          p: Math.random() * 7
-        });
+      const shapePts = [0.46, 0.68, 0.88, 0.98, 1.0, 0.93, 0.78, 0.54, 0.36, 0.31, 0.36, 0.48];
+      function kolshiRad(t) {
+        const idx = t * (shapePts.length - 1);
+        const a = Math.floor(idx);
+        const b = Math.min(a + 1, shapePts.length - 1);
+        return shapePts[a] + (shapePts[b] - shapePts[a]) * (idx - a);
       }
 
-      function burst() {
-        if (still) return;
-        for (let i = 0; i < 110; i++) {
-          bits.push({
-            x: Math.random() * W,
-            y: -Math.random() * H * 0.7,
-            r: 4 + Math.random() * 5,
-            v: 1.1 + Math.random() * 1.8,
-            p: Math.random() * 7,
-            petal: 1,
-            c: ['#e11d48', '#ffc15e', '#fb7185', '#fbeee3'][i % 4]
-          });
-        }
-      }
-
-      /* -----------------------------------------------------------
-       * 4. Potter's Wheel Canvas
-       * ----------------------------------------------------------- */
-      const pot = $('#pot');
-      const px = pot.getContext('2d');
-      let grow = still ? 1 : 0;
-      let seen = false;
-
-      new IntersectionObserver(
-        (e) => {
-          if (e[0].isIntersecting && !seen) {
-            seen = true;
-            grow = 0;
-          }
-        },
-        { threshold: 0.4 }
-      ).observe(pot);
-
-      const form = [0.50, 0.70, 0.88, 0.98, 1, 0.94, 0.80, 0.58, 0.40, 0.34, 0.38, 0.50];
-      function radius(t) {
-        const i = t * (form.length - 1);
-        const a = Math.floor(i);
-        const b = Math.min(a + 1, form.length - 1);
-        return form[a] + (form[b] - form[a]) * (i - a);
-      }
-
-      function drawPot(time) {
+      function drawKolshi(time) {
         const c = 840;
-        const e = grow * grow * (3 - 2 * grow);
-        const spin = still ? 0 : time / 700;
-        px.clearRect(0, 0, c, c);
-        px.fillStyle = '#4a2433';
-        px.beginPath();
-        px.ellipse(420, 730, 330, 62, 0, 0, 7);
-        px.fill();
+        const e = kolshiGrow * kolshiGrow * (3 - 2 * kolshiGrow);
+        const spin = reduced ? 0 : time / 680;
+        kCtx.clearRect(0, 0, c, c);
 
-        px.strokeStyle = '#ffc15e55';
-        px.lineWidth = 3;
-        px.setLineDash([30, 22]);
-        px.lineDashOffset = -spin * 90;
-        px.beginPath();
-        px.ellipse(420, 730, 290, 52, 0, 0, 7);
-        px.stroke();
-        px.setLineDash([]);
+        // Potter wheel base
+        kCtx.fillStyle = '#4f332c';
+        kCtx.beginPath();
+        kCtx.ellipse(420, 732, 315, 56, 0, 0, Math.PI * 2);
+        kCtx.fill();
 
-        const h = 190 + 330 * e;
-        const base = 722;
-        const rad = (t) => 210 * (1 - e) * (1 - 0.35 * t * t) + 250 * radius(t) * e;
+        kCtx.strokeStyle = 'rgba(240, 157, 24, 0.45)';
+        kCtx.lineWidth = 3;
+        kCtx.setLineDash([28, 20]);
+        kCtx.lineDashOffset = -spin * 85;
+        kCtx.beginPath();
+        kCtx.ellipse(420, 732, 275, 46, 0, 0, Math.PI * 2);
+        kCtx.stroke();
+        kCtx.setLineDash([]);
+
+        // Natural earthen clay pot
+        const h = 195 + 315 * e;
+        const baseY = 724;
+        const radAt = (t) => 195 * (1 - e) * (1 - 0.35 * t * t) + 235 * kolshiRad(t) * e;
 
         for (let y = 0; y <= h; y += 2) {
           const t = y / h;
-          const r = rad(t);
-          const g = px.createLinearGradient(420 - r, 0, 420 + r, 0);
-          g.addColorStop(0, '#5e2815');
-          g.addColorStop(0.35, '#d9794c');
-          g.addColorStop(0.55, '#c0673f');
-          g.addColorStop(1, '#4a1d10');
-          px.fillStyle = g;
-          px.beginPath();
-          px.ellipse(420, base - y, r, r * 0.12, 0, 0, Math.PI);
-          px.lineTo(420 + r, base - y - 3);
-          px.lineTo(420 - r, base - y - 3);
-          px.fill();
+          const r = radAt(t);
+          const grad = kCtx.createLinearGradient(420 - r, 0, 420 + r, 0);
+          grad.addColorStop(0, '#5d2814');
+          grad.addColorStop(0.28, '#c97246');
+          grad.addColorStop(0.55, '#b35c35');
+          grad.addColorStop(0.82, '#8b4122');
+          grad.addColorStop(1, '#491d0d');
+          kCtx.fillStyle = grad;
+          kCtx.beginPath();
+          kCtx.ellipse(420, baseY - y, r, r * 0.12, 0, 0, Math.PI);
+          kCtx.lineTo(420 + r, baseY - y - 3);
+          kCtx.lineTo(420 - r, baseY - y - 3);
+          kCtx.fill();
         }
 
-        const top = rad(1);
-        px.fillStyle = '#3a160c';
-        px.strokeStyle = '#e8946a';
-        px.lineWidth = 8;
-        px.beginPath();
-        px.ellipse(420, base - h, top, top * 0.16, 0, 0, 7);
-        px.fill();
-        px.stroke();
+        // Rim
+        const topR = radAt(1);
+        kCtx.fillStyle = '#451b0c';
+        kCtx.strokeStyle = '#dc8759';
+        kCtx.lineWidth = 8;
+        kCtx.beginPath();
+        kCtx.ellipse(420, baseY - h, topR, topR * 0.16, 0, 0, Math.PI * 2);
+        kCtx.fill();
+        kCtx.stroke();
 
-        if (e > 0.7) {
-          for (let k = 0; k < 14; k++) {
-            const a = spin + (k * Math.PI * 2) / 14;
-            if (Math.sin(a) < 0) continue;
-            [[0.36, 11], [0.46, 6], [0.26, 6]].forEach(([t, s]) => {
-              const r = rad(t);
-              px.fillStyle = 'rgba(251,238,227,' + (e - 0.7) * 3 + ')';
-              px.beginPath();
-              px.ellipse(
-                420 + Math.cos(a) * r,
-                base - h * t + Math.sin(a) * r * 0.12,
-                s * Math.sin(a) + 1,
-                s,
-                0,
-                0,
-                7
-              );
-              px.fill();
-            });
+        // Flower garland around neck & shoulder of the kolshi
+        if (e > 0.55) {
+          const alpha = Math.min(1, (e - 0.55) * 2.2);
+          const neckT = 0.72;
+          const neckR = radAt(neckT);
+          const neckY = baseY - h * neckT;
+
+          // Garland thread
+          kCtx.strokeStyle = `rgba(54, 98, 28, ${alpha})`;
+          kCtx.lineWidth = 6;
+          kCtx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const ang = (i / 40) * Math.PI;
+            const gx = 420 + Math.cos(ang) * (neckR + 4);
+            const gy = neckY + Math.sin(ang) * (neckR * 0.14) + Math.sin(ang * Math.PI) * 14;
+            if (i === 0) kCtx.moveTo(gx, gy);
+            else kCtx.lineTo(gx, gy);
+          }
+          kCtx.stroke();
+
+          // Flowers along the garland
+          const flowerCount = 13;
+          const palette = ['#d81b43', '#ffc847', '#ff6b81', '#fff4dc'];
+          for (let k = 0; k < flowerCount; k++) {
+            const frac = k / (flowerCount - 1);
+            const ang = frac * Math.PI;
+            const fx = 420 + Math.cos(ang) * (neckR + 4);
+            const fy = neckY + Math.sin(ang) * (neckR * 0.14) + Math.sin(ang * Math.PI) * 14;
+            const col = palette[k % palette.length];
+
+            kCtx.fillStyle = col;
+            for (let p = 0; p < 5; p++) {
+              const pa = (p * Math.PI * 2) / 5 + spin * 0.25;
+              kCtx.beginPath();
+              kCtx.ellipse(fx + Math.cos(pa) * 9, fy + Math.sin(pa) * 9, 8, 5, pa, 0, Math.PI * 2);
+              kCtx.fill();
+            }
+            kCtx.fillStyle = k % 2 === 0 ? '#ffc847' : '#d81b43';
+            kCtx.beginPath();
+            kCtx.arc(fx, fy, 5, 0, Math.PI * 2);
+            kCtx.fill();
           }
         }
       }
 
-      const reshape = () => { grow = still ? 1 : 0; };
-      $('#shape').onclick = reshape;
-      pot.onclick = reshape;
+      const resetKolshi = () => { kolshiGrow = reduced ? 1 : 0; };
+      $('#reKolshiBtn').addEventListener('click', resetKolshi);
+      kolshi.addEventListener('click', resetKolshi);
 
       /* -----------------------------------------------------------
-       * 5. Audio System:
-       *    A) Calm Slow Background Birthday Music Box (Web Audio API)
-       *    B) News Audio Player (assets/audio/birthday26.mp3) + Waveform
-       * ----------------------------------------------------------- */
+         Ambient Music & TV News Audio
+      ----------------------------------------------------------- */
       let audioCtx = null;
-      let bgMasterGain = null;
+      let bgGain = null;
       let bgTimer = null;
-      let bgIsPlaying = false;
-      let bgUserMuted = false;
+      let bgPlaying = false;
+      let bgMutedByUser = false;
+      let noteIndex = 0;
 
-      // Soft, slow, calm music-box birthday melody
-      const melodyNotes = [
+      const melody = [
         [261.63, 1.2], [261.63, 0.6], [293.66, 1.8], [261.63, 1.8], [349.23, 1.8], [329.63, 3.2],
         [261.63, 1.2], [261.63, 0.6], [293.66, 1.8], [261.63, 1.8], [392.00, 1.8], [349.23, 3.2],
         [261.63, 1.2], [261.63, 0.6], [523.25, 1.8], [440.00, 1.8], [349.23, 1.6], [329.63, 1.6], [293.66, 3.0],
         [466.16, 1.2], [466.16, 0.6], [440.00, 1.8], [349.23, 1.8], [392.00, 1.8], [349.23, 3.6]
       ];
-      let noteIdx = 0;
 
-      function ensureAudioContext() {
+      function ensureCtx() {
         if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new Ctx();
-          bgMasterGain = audioCtx.createGain();
-          bgMasterGain.gain.value = 0.08; // Gentle background volume
-          bgMasterGain.connect(audioCtx.destination);
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          bgGain = audioCtx.createGain();
+          bgGain.gain.value = 0.075;
+          bgGain.connect(audioCtx.destination);
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
       }
 
-      function scheduleNextBgNote() {
-        if (!bgIsPlaying || bgUserMuted) return;
-        ensureAudioContext();
+      function nextBgNote() {
+        if (!bgPlaying || bgMutedByUser) return;
+        ensureCtx();
+        const [freq, beats] = melody[noteIndex];
+        noteIndex = (noteIndex + 1) % melody.length;
+        const dur = beats * 0.85;
+        const t = audioCtx.currentTime;
 
-        const [freq, beats] = melodyNotes[noteIdx];
-        noteIdx = (noteIdx + 1) % melodyNotes.length;
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
 
-        const duration = beats * 0.85; // Slow, peaceful tempo
-        const now = audioCtx.currentTime;
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.exponentialRampToValueAtTime(0.4, t + 0.14);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.0);
 
-        // Warm sine + soft harmonic overtone for music-box timbre
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const noteGain = audioCtx.createGain();
+        osc.connect(env);
+        env.connect(bgGain);
+        osc.start(t);
+        osc.stop(t + dur + 1.1);
 
-        osc1.type = 'sine';
-        osc1.frequency.setValueAtTime(freq, now);
-
-        osc2.type = 'triangle';
-        osc2.frequency.setValueAtTime(freq * 2, now);
-
-        const subGain = audioCtx.createGain();
-        subGain.gain.value = 0.12;
-
-        // Soft attack and long gentle decay
-        noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.exponentialRampToValueAtTime(0.45, now + 0.14);
-        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 1.1);
-
-        osc1.connect(noteGain);
-        osc2.connect(subGain);
-        subGain.connect(noteGain);
-        noteGain.connect(bgMasterGain);
-
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + duration + 1.2);
-        osc2.stop(now + duration + 1.2);
-
-        bgTimer = setTimeout(scheduleNextBgNote, duration * 1000);
+        bgTimer = setTimeout(nextBgNote, dur * 1000);
       }
 
-      function updateAmbientUI(playing) {
-        const pill = $('#ambientToggle');
-        const label = $('#ambientLabel');
-        pill.dataset.playing = String(playing);
-        label.textContent = playing ? 'আবহ সুর চলছে' : 'আবহ সুর চালু করুন';
+      function syncMusicState(on) {
+        const btn = $('#musicToggle');
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
       }
 
-      function startBackgroundMusic() {
-        if (bgUserMuted || bgIsPlaying) return;
+      function playBg() {
+        if (bgMutedByUser || bgPlaying) return;
         try {
-          ensureAudioContext();
+          ensureCtx();
           if (audioCtx.state === 'running') {
-            bgIsPlaying = true;
-            updateAmbientUI(true);
-            scheduleNextBgNote();
+            bgPlaying = true;
+            syncMusicState(true);
+            nextBgNote();
           }
-        } catch (_) {
-          // Will retry on first user interaction
-        }
+        } catch (_) {}
       }
 
-      function stopBackgroundMusic() {
-        bgIsPlaying = false;
+      function pauseBg() {
+        bgPlaying = false;
         clearTimeout(bgTimer);
-        updateAmbientUI(false);
+        syncMusicState(false);
       }
 
-      function setBgDucking(duck) {
-        if (!bgMasterGain || !audioCtx) return;
-        const target = duck ? 0.012 : 0.08;
-        bgMasterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.3);
-      }
+      playBg();
+      ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
+        addEventListener(ev, () => {
+          if (!bgMutedByUser && !bgPlaying) playBg();
+        }, { passive: true });
+      });
 
-      // Attempt immediate autoplay on visit, plus unlock on first user interaction
-      startBackgroundMusic();
-      const unlockEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
-      const handleFirstInteraction = () => {
-        if (!bgUserMuted && !bgIsPlaying) {
-          startBackgroundMusic();
-        }
-        if (bgIsPlaying) {
-          unlockEvents.forEach((ev) => removeEventListener(ev, handleFirstInteraction));
-        }
-      };
-      unlockEvents.forEach((ev) => addEventListener(ev, handleFirstInteraction, { passive: true }));
-
-      $('#ambientToggle').onclick = () => {
-        if (bgIsPlaying) {
-          bgUserMuted = true;
-          stopBackgroundMusic();
+      $('#musicToggle').addEventListener('click', () => {
+        if (bgPlaying) {
+          bgMutedByUser = true;
+          pauseBg();
         } else {
-          bgUserMuted = false;
-          startBackgroundMusic();
+          bgMutedByUser = false;
+          playBg();
         }
-      };
+      });
 
-      /* -----------------------------------------------------------
-       * 6. Birthday News Audio Clip (assets/audio/birthday26.mp3)
-       * ----------------------------------------------------------- */
-      const newsAudio = $('#newsAudio');
-      const newsPlayBtn = $('#newsPlayBtn');
-      const newsStopBtn = $('#newsStopBtn');
-      const newsPlayIcon = $('#newsPlayIcon');
-      const newsPlayText = $('#newsPlayText');
-      const onAirBadge = $('#onAirBadge');
-      const audioStatus = $('#audioStatus');
-
+      const clip = $('#newsClip');
+      const tvToggleBtn = $('#tvToggleBtn');
+      const tvStopBtn = $('#tvStopBtn');
+      const tvToggleSvg = $('#tvToggleSvg');
       let analyser = null;
-      let dataArray = null;
-      let mediaSourceConnected = false;
+      let freqArr = null;
+      let connected = false;
 
-      function setupNewsAnalyser() {
-        if (mediaSourceConnected) return;
+      function connectAnalyser() {
+        if (connected) return;
         try {
-          ensureAudioContext();
-          const src = audioCtx.createMediaElementSource(newsAudio);
+          ensureCtx();
+          const src = audioCtx.createMediaElementSource(clip);
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 128;
-          dataArray = new Uint8Array(analyser.frequencyBinCount);
+          freqArr = new Uint8Array(analyser.frequencyBinCount);
           src.connect(analyser);
           analyser.connect(audioCtx.destination);
-          mediaSourceConnected = true;
-        } catch (_) {
-          // Fallback to simulated wave if local file CORS blocks WebAudio analyser
+          connected = true;
+        } catch (_) {}
+      }
+
+      function syncTvBtn(playing) {
+        tvToggleBtn.setAttribute('aria-pressed', String(playing));
+        tvToggleSvg.innerHTML = playing
+          ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        if (bgGain && audioCtx) {
+          bgGain.gain.setTargetAtTime(playing ? 0.01 : 0.075, audioCtx.currentTime, 0.25);
         }
       }
 
-      function setNewsPlayingState(isPlaying) {
-        newsPlayBtn.setAttribute('aria-pressed', String(isPlaying));
-        newsPlayIcon.textContent = isPlaying ? '❚❚' : '▶';
-        newsPlayText.textContent = isPlaying ? 'বিরতি দিন' : 'সংবাদ শুনুন';
-        onAirBadge.classList.toggle('playing', isPlaying);
-        setBgDucking(isPlaying);
-      }
-
-      newsPlayBtn.onclick = async () => {
-        if (newsAudio.paused) {
-          setupNewsAnalyser();
+      tvToggleBtn.addEventListener('click', async () => {
+        if (clip.paused) {
+          connectAnalyser();
           try {
-            await newsAudio.play();
-            setNewsPlayingState(true);
-            audioStatus.textContent = 'জন্মদিনের বিশেষ সংবাদ প্রচারিত হচ্ছে...';
-            burst();
-          } catch (err) {
-            audioStatus.textContent = 'অডিও ফাইলটি (assets/audio/birthday26.mp3) পাওয়া যায়নি বা প্লে করা যাচ্ছে না।';
+            await clip.play();
+            syncTvBtn(true);
+          } catch (_) {
+            syncTvBtn(false);
           }
         } else {
-          newsAudio.pause();
-          setNewsPlayingState(false);
-          audioStatus.textContent = 'সংবাদ সাময়িক বিরতিতে আছে।';
+          clip.pause();
+          syncTvBtn(false);
         }
-      };
-
-      newsStopBtn.onclick = () => {
-        newsAudio.pause();
-        newsAudio.currentTime = 0;
-        setNewsPlayingState(false);
-        audioStatus.textContent = 'সংবাদ বন্ধ করা হয়েছে।';
-      };
-
-      newsAudio.addEventListener('ended', () => {
-        setNewsPlayingState(false);
-        audioStatus.textContent = 'আজকের বিশেষ সংবাদ এখানেই শেষ হলো। শুভ জন্মদিন, বিভা!';
       });
 
-      newsAudio.addEventListener('error', () => {
-        setNewsPlayingState(false);
-        audioStatus.textContent = 'অডিও লোড হতে সমস্যা হয়েছে (assets/audio/birthday26.mp3)।';
+      tvStopBtn.addEventListener('click', () => {
+        clip.pause();
+        clip.currentTime = 0;
+        syncTvBtn(false);
       });
 
-      /* -----------------------------------------------------------
-       * 7. Waveform Visualizer
-       * ----------------------------------------------------------- */
-      const wave = $('#wave');
-      const wx = wave.getContext('2d');
-      let smoothLoud = 0.15;
+      clip.addEventListener('ended', () => syncTvBtn(false));
 
-      function drawWave(time) {
-        const w = (wave.width = wave.clientWidth);
-        const h = (wave.height = 110);
-        wx.clearRect(0, 0, w, h);
+      /* TV Screen Waveform */
+      const scope = $('#tvScope');
+      const scCtx = scope.getContext('2d');
+      let level = 0.16;
 
-        const active = !newsAudio.paused && !newsAudio.ended;
+      function drawScope(time) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = scope.clientWidth || 210;
+        const h = 36;
+        if (scope.width !== Math.round(w * dpr) || scope.height !== Math.round(h * dpr)) {
+          scope.width = Math.round(w * dpr);
+          scope.height = Math.round(h * dpr);
+        }
+
+        scCtx.save();
+        scCtx.scale(dpr, dpr);
+        scCtx.clearRect(0, 0, w, h);
+
+        const active = !clip.paused && !clip.ended;
         let energy = 0;
-
-        if (active && analyser && dataArray) {
-          analyser.getByteFrequencyData(dataArray);
+        if (active && analyser && freqArr) {
+          analyser.getByteFrequencyData(freqArr);
           let sum = 0;
-          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
-          energy = sum / (dataArray.length * 255);
+          for (let i = 0; i < freqArr.length; i++) sum += freqArr[i];
+          energy = sum / (freqArr.length * 255);
         } else if (active) {
           energy = 0.55;
         }
 
-        smoothLoud += ((active ? Math.max(0.35, energy * 2.2) : 0.14) - smoothLoud) * 0.1;
+        level += ((active ? Math.max(0.38, energy * 2.1) : 0.15) - level) * 0.12;
 
-        const step = 9;
-        for (let x = 4; x < w; x += step) {
-          const idx = Math.floor((x / w) * (dataArray ? dataArray.length : 32));
-          const freqBoost = active && dataArray ? dataArray[idx] / 255 : 0.5;
-          const envelope = Math.sin((Math.PI * x) / w);
-          const harmonic = Math.abs(Math.sin(x * 0.045 + time / 240) * Math.sin(x * 0.017 - time / 480));
-          const barH = 4 + harmonic * 95 * smoothLoud * (0.4 + freqBoost) * envelope;
-
-          wx.fillStyle = x % 27 < 9 ? '#ffc15e' : '#e11d48';
-          wx.beginPath();
-          wx.roundRect(x, (h - barH) / 2, 4, barH, 2);
-          wx.fill();
+        for (let x = 3; x < w - 3; x += 7) {
+          const env = Math.sin((Math.PI * x) / w);
+          const wave = Math.abs(Math.sin(x * 0.06 + time / 210) * Math.cos(x * 0.025 - time / 420));
+          const bh = 3 + wave * 28 * level * env;
+          scCtx.fillStyle = x % 14 === 0 ? '#ffc847' : '#ff758f';
+          scCtx.beginPath();
+          scCtx.roundRect(x, (h - bh) / 2, 3.5, bh, 2);
+          scCtx.fill();
         }
+        scCtx.restore();
       }
 
       /* -----------------------------------------------------------
-       * 8. Four Lamps & Wishes
-       * ----------------------------------------------------------- */
-      const lamps = [...document.querySelectorAll('.lamp')];
-      lamps.forEach((l) => {
-        l.onclick = () => {
-          const first = l.getAttribute('aria-pressed') !== 'true';
-          l.setAttribute('aria-pressed', 'true');
-          $('#wish').textContent = l.dataset.w;
-          if (first && lamps.every((x) => x.getAttribute('aria-pressed') === 'true')) {
-            $('#final').hidden = false;
-            burst();
+         Four Lamps Interaction
+      ----------------------------------------------------------- */
+      const diyaUnits = $$('.diya-unit');
+      diyaUnits.forEach((unit) => {
+        unit.addEventListener('click', () => {
+          unit.classList.add('lit');
+          $('#wishSlot').textContent = unit.dataset.wish;
+          if (diyaUnits.every((u) => u.classList.contains('lit'))) {
+            $('#rongonGoDock').hidden = false;
           }
-        };
+        });
       });
 
       /* -----------------------------------------------------------
-       * 9. Main Animation Loop
-       * ----------------------------------------------------------- */
+         Loop
+      ----------------------------------------------------------- */
       function frame(time) {
-        sx.clearRect(0, 0, W, H);
-        bits = bits.filter((b) => !(b.petal && b.y > H + 20));
-        for (const b of bits) {
-          if (!still) {
-            b.y += b.v;
-            b.x += Math.sin(time / 900 + b.p) * (b.petal ? 1 : 0.2);
-          }
-          if (!b.petal && b.y < -5) b.y = H + 5;
-          sx.fillStyle = b.c || '#ffc15e';
-          sx.globalAlpha = b.petal ? 0.85 : 0.25 + 0.35 * Math.abs(Math.sin(time / 700 + b.p));
-          sx.beginPath();
-          sx.ellipse(b.x, b.y, b.r, b.petal ? b.r * 0.5 : b.r, b.petal ? time / 500 + b.p : 0, 0, 7);
-          sx.fill();
+        if (kolshiGrow < 1 && curPage === 1) {
+          kolshiGrow = Math.min(1, kolshiGrow + 0.008);
         }
-        if (grow < 1) grow = Math.min(1, grow + 0.006);
-        drawPot(time);
-        drawWave(time);
+        if (curPage === 1) drawKolshi(time);
+        if (curPage === 2) drawScope(time);
         requestAnimationFrame(frame);
       }
 
       requestAnimationFrame(frame);
-      burst();
     })();
   </script>
 </body>
