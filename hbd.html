@@ -1,187 +1,1064 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>শুভ জন্মদিন, বিভা</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Anek+Bangla:wght@300;400;600&family=Tiro+Bangla:ital@0;1&display=swap">
-<style>
-/* evening in a potter's studio: one centred column, four crafts, four lamps. Single dark look by choice. */
-:root{color-scheme:dark;--night:#1c0b14;--dusk:#2d111f;--rose:#e11d48;--clay:#c0673f;--flame:#ffc15e;--slip:#fbeee3;--mute:#cfaeb4;
---display:'Galada','Tiro Bangla',serif;--body:'Anek Bangla',system-ui,sans-serif;--letter:'Tiro Bangla',serif}
-body{background:var(--night);color:var(--slip);font:300 1.08rem/1.8 var(--body);overflow-x:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-section{max-width:760px;margin:0 auto;padding-block:3.5rem;text-align:center}
-h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
-h1{font-size:clamp(3.2rem,13vw,7rem);line-height:1.35;color:var(--flame)}
-h1 span{display:block;color:var(--slip);animation:rise 1.2s ease both}
-h1 span+span{color:var(--rose);animation-delay:.35s;font-size:1.25em}
-h2{font-size:clamp(2rem,7vw,3rem);color:var(--flame);line-height:1.5}
-p{max-width:34em;margin:.6rem auto}
-.sm{color:var(--mute);font-size:.95rem}
-@keyframes rise{from{transform:translateY(24px);opacity:.15}to{transform:none;opacity:1}}
-.sun{width:150px;aspect-ratio:1;margin:0 auto 1rem;border-radius:50%;background:radial-gradient(circle,var(--flame) 0 12%,var(--rose) 32%,transparent 70%);animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.18)}}
-.count{display:flex;justify-content:center;gap:clamp(.6rem,4vw,2rem);margin:1.5rem 0;font-variant-numeric:tabular-nums}
-.count b{display:block;font:600 clamp(1.8rem,8vw,3rem)/1.2 var(--body);color:var(--flame)}
-button{font:600 1rem var(--body);color:var(--slip);background:var(--rose);border:0;border-radius:99px;padding:.7rem 1.6rem;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
-#pot{width:min(100%,420px);aspect-ratio:1;touch-action:manipulation;cursor:pointer}
-#wave{width:100%;height:120px;display:block;margin:1rem 0}
-.paper{background:var(--slip);color:var(--dusk);font-family:var(--letter);text-align:left;padding:clamp(1.3rem,6vw,3rem);border-radius:4px;transform:rotate(-1deg);box-shadow:0 20px 50px #0008;margin-top:1.5rem}
-.paper p{margin:0 0 1rem}
-.paper .sign{text-align:right;margin:0;font-family:var(--display);font-size:1.5rem;color:var(--rose)}
-.lamps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:2rem 0}
-@media(max-width:560px){.lamps{grid-template-columns:repeat(2,1fr)}}
-.lamp{background:none;border-radius:14px;padding:.5rem;display:flex;flex-direction:column;align-items:center;color:var(--mute)}
-.flame{width:22px;height:38px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 0 12%,var(--flame) 35%,var(--rose));opacity:0;transform:scale(.2);transform-origin:bottom;transition:.5s}
-.diya{width:84px;height:38px;border-radius:6px 6px 50% 50%/6px 6px 100% 100%;background:linear-gradient(var(--clay),#7d3a22);border-top:4px solid #e08a5c;margin-bottom:.4rem}
-.lamp[aria-pressed=true]{color:var(--slip)}
-.lamp[aria-pressed=true] .flame{opacity:1;transform:none;box-shadow:0 0 35px 12px #ffc15e66;animation:flick .5s infinite alternate}
-@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
-.wish{min-height:5.5em;font-family:var(--letter);font-size:1.2rem}
-.final{font-family:var(--display);font-size:clamp(1.8rem,7vw,2.8rem);color:var(--flame);line-height:1.6}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<canvas id="sky" aria-hidden="true"></canvas>
-<main>
-<section>
-  <div class="sun" aria-hidden="true"></div>
-  <h1><span>শুভ জন্মদিন</span><span>বিভা</span></h1>
-  <p>বিভা মানে আলো। তোমার সেই আলো কখনো কণ্ঠে শোনা যায়, কখনো লেখায় পড়া যায়, কখনো আবার মাটির গায়ে ছুঁয়ে দেখা যায়।</p>
-  <div class="count" id="count" aria-label="জন্মদিনের বাকি সময়"></div>
-  <p class="sm" id="when">১৪ ডিসেম্বরের অপেক্ষায়</p>
-</section>
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c0b14">
+  <title>শুভ জন্মদিন, বিভা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Anek+Bangla:wght@300;400;600&family=Tiro+Bangla:ital@0;1&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #1c0b14;
+      --dusk: #2d111f;
+      --rose: #e11d48;
+      --clay: #c0673f;
+      --flame: #ffc15e;
+      --slip: #fbeee3;
+      --mute: #cfaeb4;
+      --display: 'Galada', 'Tiro Bangla', serif;
+      --body: 'Anek Bangla', system-ui, sans-serif;
+      --letter: 'Tiro Bangla', serif;
+    }
 
-<section>
-  <h2>মাটি থেকে অবয়ব</h2>
-  <p>একদলা কাদা, একটা ঘুরন্ত চাকা, আর একটু ধৈর্য। বাকিটা তো তুমিই ভালো জানো। তবু আজ তোমার জন্য একটা কলস গড়ে দিলাম।</p>
-  <canvas id="pot" width="840" height="840" role="img" aria-label="কুমারের চাকায় ঘুরতে থাকা মাটির কলস"></canvas><br>
-  <button id="shape">নতুন করে গড়ি</button>
-</section>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-<section>
-  <h2>আজকের বিশেষ সংবাদ</h2>
-  <p>রোজ তো অন্যদের খবর শোনাও। আজ নাহয় নিজেরটা শোনো।</p>
-  <p class="final">আজ ভয়েস আর্টিস্ট সাইমা বিভার জন্মদিন!</p>
-  <canvas id="wave" aria-hidden="true"></canvas>
-  <button id="play">জন্মদিনের সুর শোনো</button>
-</section>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
 
-<section>
-  <h2>তোমার জন্য দুটো কথা</h2>
-  <div class="paper">
-    <p>প্রিয় বিভা,</p>
-    <p>জীবনের এত ক্লান্তির মাঝেও দেখো আরও একটা বছর গত হলো, মানে নতুন কিছুর অপেক্ষায়।</p>
-    <p>নতুন ভোর, নতুন আলো... আরও এক নতুন তোমার সঙ্গী হোক।</p>
-    <p>ব্যস্ততার ভিড়ে নিজের যত্ন নিতে ভুলো না। যা ভালোবেসে করছ, তা ভালোবেসেই করে যেও। নতুন বছরটা তোমার হাসিখুশিতে কাটুক।</p>
-    <p class="sign">অনেক শুভকামনা</p>
-  </div>
-</section>
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+      background: radial-gradient(circle at 50% 0%, #2d111f 0%, var(--night) 65%);
+      color: var(--slip);
+      font: 300 1.08rem/1.8 var(--body);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-<section>
-  <h2>চারটি প্রদীপ, চারটি শুভেচ্ছা</h2>
-  <p>একটা একটা করে জ্বালিয়ে দাও।</p>
-  <div class="lamps">
-    <button class="lamp" aria-pressed="false" data-w="তোমার কণ্ঠ আরও অনেক মানুষের চেনা হয়ে উঠুক।"><span class="flame"></span><span class="diya"></span>কণ্ঠ</button>
-    <button class="lamp" aria-pressed="false" data-w="লেখা যেন না থামে। একদিন লেখাগুলো মলাটবন্দি করে নিও। নীলক্ষেতের মোড়ে দাঁড়িয়ে কোনো এক পথিক তা হাতে নিয়ে স্মৃতিচারণ করবে না হয়!।"><span class="flame"></span><span class="diya"></span>কলম</button>
-    <button class="lamp" aria-pressed="false" data-w="যেমনটা ভাবো, মাটি যেন ঠিক তেমন করেই গড়ে ওঠে। একদিন হোক তোমার নিজের প্রদর্শনী।"><span class="flame"></span><span class="diya"></span>মাটি</button>
-    <button class="lamp" aria-pressed="false" data-w="তোমাকে দেখে নতুন লিখিয়েরা সাহস পাক।"><span class="flame"></span><span class="diya"></span>নেতৃত্ব</button>
-  </div>
-  <p class="wish" id="wish" aria-live="polite">প্রতিটি প্রদীপে লুকিয়ে আছে একটি করে শুভেচ্ছা।</p>
-  <p class="final" id="final" hidden>চারদিক আলো হয়ে গেল। <br> শুভ জন্মদিন, বিভা!</p>
-</section>
-</main>
-<script>
-const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bn=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+    [hidden] {
+      display: none !important;
+    }
 
-// countdown on Dhaka time (UTC+6), repeats every year
-function tick(){
-  const now=Date.now(), y=new Date(now+216e5).getUTCFullYear();
-  let start=Date.UTC(y,11,14)-216e5;
-  if(now>=start+864e5) start=Date.UTC(y+1,11,14)-216e5;
-  const left=start-now;
-  if(left<=0){$('#count').innerHTML='';$('#when').textContent='আজ ১৪ ডিসেম্বর। দিনটা শুধুই তোমার!';return}
-  const s=Math.floor(left/1000);
-  $('#count').innerHTML=[[s/86400,'দিন'],[s/3600%24,'ঘণ্টা'],[s/60%60,'মিনিট'],[s%60,'সেকেন্ড']].map(([v,l])=>`<div><b>${bn(Math.floor(v))}</b>${l}</div>`).join('');
-}
-tick();setInterval(tick,1000);
+    /* Ambient Rongon (Ixora) Blossom Layer */
+    .blossom-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
 
-// floating sparks and petals
-const sky=$('#sky'),sx=sky.getContext('2d');let W,H,bits=[];
-function size(){W=sky.width=innerWidth;H=sky.height=innerHeight}size();addEventListener('resize',size);
-for(let i=0;i<34;i++)bits.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2,v:-(.15+Math.random()*.4),p:Math.random()*7});
-function burst(){if(still)return;for(let i=0;i<130;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.7,r:4+Math.random()*5,v:1.2+Math.random()*2,p:Math.random()*7,petal:1,c:['#e11d48','#ffc15e','#fb7185','#fbeee3'][i%4]})}
+    .rongon-bloom {
+      position: absolute;
+      background-image: url('assets/image/gallery/red.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0;
+      filter: drop-shadow(0 0 25px rgba(225, 29, 72, 0.25));
+      will-change: transform, opacity;
+      animation: gentleBlossom var(--dur, 18s) ease-in-out infinite var(--delay, 0s);
+    }
 
-// potter's wheel
-const pot=$('#pot'),px=pot.getContext('2d');let grow=still?1:0,seen=false;
-new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){seen=true;grow=0}},{threshold:.4}).observe(pot);
-const form=[.50,.70,.88,.98,1,.94,.80,.58,.40,.34,.38,.50];
-function radius(t){const i=t*(form.length-1),a=Math.floor(i),b=Math.min(a+1,form.length-1);return form[a]+(form[b]-form[a])*(i-a)}
-function drawPot(time){
-  const c=840,e=grow*grow*(3-2*grow),spin=still?0:time/700;
-  px.clearRect(0,0,c,c);
-  px.fillStyle='#4a2433';px.beginPath();px.ellipse(420,730,330,62,0,0,7);px.fill();
-  px.strokeStyle='#ffc15e55';px.lineWidth=3;px.setLineDash([30,22]);px.lineDashOffset=-spin*90;px.beginPath();px.ellipse(420,730,290,52,0,0,7);px.stroke();px.setLineDash([]);
-  const h=190+330*e,base=722,rad=t=>(210*(1-e)*(1-.35*t*t))+250*radius(t)*e;
-  for(let y=0;y<=h;y+=2){
-    const t=y/h,r=rad(t),g=px.createLinearGradient(420-r,0,420+r,0);
-    g.addColorStop(0,'#5e2815');g.addColorStop(.35,'#d9794c');g.addColorStop(.55,'#c0673f');g.addColorStop(1,'#4a1d10');
-    px.fillStyle=g;px.beginPath();px.ellipse(420,base-y,r,r*.12,0,0,Math.PI);px.lineTo(420+r,base-y-3);px.lineTo(420-r,base-y-3);px.fill();
-  }
-  const top=rad(1);px.fillStyle='#3a160c';px.strokeStyle='#e8946a';px.lineWidth=8;px.beginPath();px.ellipse(420,base-h,top,top*.16,0,0,7);px.fill();px.stroke();
-  // painted alpona dots travelling round the belly
-  if(e>.7)for(let k=0;k<14;k++){
-    const a=spin+k*Math.PI*2/14;if(Math.sin(a)<0)continue;
-    [[.36,11],[.46,6],[.26,6]].forEach(([t,s])=>{const r=rad(t);px.fillStyle='rgba(251,238,227,'+(e-.7)*3+')';px.beginPath();px.ellipse(420+Math.cos(a)*r,base-h*t+Math.sin(a)*r*.12,s*Math.sin(a)+1,s,0,0,7);px.fill()});
-  }
-}
-const reshape=()=>{grow=still?1:0};$('#shape').onclick=reshape;pot.onclick=reshape;
+    @keyframes gentleBlossom {
+      0% {
+        opacity: 0;
+        transform: scale(0.65) rotate(-8deg);
+      }
+      25% {
+        opacity: var(--max-op, 0.16);
+      }
+      50% {
+        opacity: var(--max-op, 0.22);
+        transform: scale(1.05) rotate(6deg);
+      }
+      75% {
+        opacity: var(--max-op, 0.14);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.75) rotate(-4deg);
+      }
+    }
 
-// birthday tune (public-domain melody) and voice waveform
-const wave=$('#wave'),wx=wave.getContext('2d');let ac,loud=0,until=0;
-$('#play').onclick=()=>{
-  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
-  if(ac.currentTime<until)return;
-  let t=ac.currentTime+.05;
-  const G=392,A=440,B=494,C=523,D=587,E=659,F=698,g=784;
-  [[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],[G,.75],[G,.25],[g,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,2]].forEach(([f,d])=>{
-    const o=ac.createOscillator(),v=ac.createGain(),len=d*.42;
-    o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.2,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+len);
-    o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len);t+=len;
-  });
-  until=t;burst();
-};
-function drawWave(time){
-  const w=wave.width=wave.clientWidth,h=wave.height=120;
-  loud+=((ac&&ac.currentTime<until?1:.18)-loud)*.06;
-  for(let x=4;x<w;x+=9){
-    const a=4+Math.abs(Math.sin(x*.045+time/260)*Math.sin(x*.017-time/500))*100*loud*Math.sin(Math.PI*x/w);
-    wx.fillStyle=x%27<9?'#ffc15e':'#e11d48';wx.fillRect(x,(h-a)/2,4,a);
-  }
-}
+    /* Particle & Petal Canvas */
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
 
-// lamps
-const lamps=[...document.querySelectorAll('.lamp')];
-lamps.forEach(l=>l.onclick=()=>{
-  const first=l.getAttribute('aria-pressed')!=='true';
-  l.setAttribute('aria-pressed','true');$('#wish').textContent=l.dataset.w;
-  if(first&&lamps.every(x=>x.getAttribute('aria-pressed')==='true')){$('#final').hidden=false;burst()}
-});
+    main {
+      position: relative;
+      z-index: 3;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
 
-function frame(time){
-  sx.clearRect(0,0,W,H);
-  bits=bits.filter(b=>!(b.petal&&b.y>H+20));
-  for(const b of bits){
-    if(!still){b.y+=b.v;b.x+=Math.sin(time/900+b.p)*(b.petal?1:.2)}
-    if(!b.petal&&b.y<-5)b.y=H+5;
-    sx.fillStyle=b.c||'#ffc15e';sx.globalAlpha=b.petal?.9:.25+.35*Math.abs(Math.sin(time/700+b.p));
-    sx.beginPath();sx.ellipse(b.x,b.y,b.r,b.petal?b.r*.5:b.r,b.petal?time/500+b.p:0,0,7);sx.fill();
-  }
-  if(grow<1)grow=Math.min(1,grow+.006);
-  drawPot(time);drawWave(time);requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-burst();
-</script>
+    section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding-block: 3.8rem;
+      text-align: center;
+    }
 
-</body></html>
+    h1, h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      text-wrap: balance;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 13vw, 7rem);
+      line-height: 1.35;
+      color: var(--flame);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--slip);
+      animation: rise 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    h1 span + span {
+      color: var(--rose);
+      animation-delay: 0.35s;
+      font-size: 1.25em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 7vw, 3rem);
+      color: var(--flame);
+      line-height: 1.5;
+    }
+
+    p {
+      max-width: 34em;
+      margin: 0.6rem auto;
+    }
+
+    .sm {
+      color: var(--mute);
+      font-size: 0.95rem;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(24px);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    .sun {
+      width: 150px;
+      aspect-ratio: 1;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--flame) 0 12%, var(--rose) 32%, transparent 70%);
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    .count {
+      display: flex;
+      justify-content: center;
+      gap: clamp(0.8rem, 4vw, 2.2rem);
+      margin: 1.8rem 0 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count b {
+      display: block;
+      font: 600 clamp(1.8rem, 8vw, 3rem)/1.2 var(--body);
+      color: var(--flame);
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font: 600 1rem var(--body);
+      color: var(--slip);
+      background: var(--rose);
+      border: 0;
+      border-radius: 99px;
+      padding: 0.75rem 1.7rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.3);
+    }
+
+    .btn:hover {
+      background: #f43f5e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(225, 29, 72, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost {
+      background: rgba(251, 238, 227, 0.08);
+      border: 1px solid rgba(251, 238, 227, 0.2);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(251, 238, 227, 0.15);
+      box-shadow: none;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--flame);
+      outline-offset: 3px;
+    }
+
+    /* Potter's Wheel */
+    #pot {
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* News Audio Broadcast Card */
+    .broadcast-card {
+      background: rgba(45, 17, 31, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 193, 94, 0.18);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      margin-top: 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .on-air {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--flame);
+      background: rgba(255, 193, 94, 0.12);
+      padding: 0.25rem 0.85rem;
+      border-radius: 99px;
+      margin-bottom: 0.8rem;
+    }
+
+    .on-air-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 8px var(--rose);
+    }
+
+    .on-air.playing .on-air-dot {
+      animation: pulseDot 1s infinite alternate;
+    }
+
+    @keyframes pulseDot {
+      to {
+        transform: scale(1.4);
+        opacity: 0.5;
+      }
+    }
+
+    #wave {
+      width: 100%;
+      height: 110px;
+      display: block;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .audio-status {
+      font-size: 0.88rem;
+      color: var(--mute);
+      margin-top: 0.7rem;
+      min-height: 1.4em;
+    }
+
+    /* Letter Paper */
+    .paper {
+      background: var(--slip);
+      color: var(--dusk);
+      font-family: var(--letter);
+      text-align: left;
+      padding: clamp(1.4rem, 6vw, 3rem);
+      border-radius: 4px;
+      transform: rotate(-1deg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      margin-top: 1.5rem;
+    }
+
+    .paper p {
+      margin: 0 0 1rem;
+    }
+
+    .paper .sign {
+      text-align: right;
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.5rem;
+      color: var(--rose);
+    }
+
+    /* Lamps */
+    .lamps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 560px) {
+      .lamps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .lamp {
+      background: none;
+      border: 0;
+      border-radius: 14px;
+      padding: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font: 600 1rem var(--body);
+      color: var(--mute);
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .flame {
+      width: 22px;
+      height: 38px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 75%, #fff 0 12%, var(--flame) 35%, var(--rose));
+      opacity: 0;
+      transform: scale(0.2);
+      transform-origin: bottom;
+      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .diya {
+      width: 84px;
+      height: 38px;
+      border-radius: 6px 6px 50% 50% / 6px 6px 100% 100%;
+      background: linear-gradient(var(--clay), #7d3a22);
+      border-top: 4px solid #e08a5c;
+      margin-bottom: 0.4rem;
+    }
+
+    .lamp[aria-pressed="true"] {
+      color: var(--slip);
+    }
+
+    .lamp[aria-pressed="true"] .flame {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 35px 12px rgba(255, 193, 94, 0.45);
+      animation: flick 0.5s infinite alternate;
+    }
+
+    @keyframes flick {
+      to {
+        transform: scale(0.9, 1.08) rotate(3deg);
+      }
+    }
+
+    .wish {
+      min-height: 5.5em;
+      font-family: var(--letter);
+      font-size: 1.2rem;
+    }
+
+    .final {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      color: var(--flame);
+      line-height: 1.6;
+    }
+
+    /* Floating Ambient Music Control */
+    .ambient-pill {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      right: max(18px, env(safe-area-inset-right, 18px));
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 99px;
+      background: rgba(45, 17, 31, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 193, 94, 0.3);
+      color: var(--slip);
+      font: 400 0.9rem var(--body);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ambient-pill:hover {
+      border-color: var(--flame);
+      transform: translateY(-2px);
+    }
+
+    .bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--flame);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .ambient-pill[data-playing="true"] .bars span:nth-child(1) {
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+    .ambient-pill[data-playing="true"] .bars span:nth-child(2) {
+      animation: eq 0.6s ease-in-out infinite alternate 0.2s;
+    }
+    .ambient-pill[data-playing="true"] .bars span:nth-child(3) {
+      animation: eq 0.8s ease-in-out infinite alternate 0.4s;
+    }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Softly Blooming Rongon Flowers -->
+  <div class="blossom-layer" id="blossomLayer" aria-hidden="true"></div>
+
+  <!-- Sparks & Petals Canvas -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- Floating Ambient Melody Toggle -->
+  <button class="ambient-pill" id="ambientToggle" type="button" data-playing="false" aria-label="আবহে জন্মদিনের সুর চালু বা বন্ধ করুন">
+    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="ambientLabel">আবহ সুর চালু করুন</span>
+  </button>
+
+  <main>
+    <section>
+      <div class="sun" aria-hidden="true"></div>
+      <h1><span>শুভ জন্মদিন</span><span>বিভা</span></h1>
+      <p>বিভা মানে আলো। তোমার সেই আলো কখনো কণ্ঠে শোনা যায়, কখনো লেখায় পড়া যায়, কখনো আবার মাটির গায়ে ছুঁয়ে দেখা যায়।</p>
+      <div class="count" id="count" aria-label="জন্মদিনের বাকি সময়"></div>
+      <p class="sm" id="when">১৪ ডিসেম্বরের অপেক্ষায়</p>
+    </section>
+
+    <section>
+      <h2>মাটি থেকে অবয়ব</h2>
+      <p>একদলা কাদা, একটা ঘুরন্ত চাকা, আর একটু ধৈর্য। বাকিটা তো তুমিই ভালো জানো। তবু আজ তোমার জন্য একটা কলস গড়ে দিলাম।</p>
+      <canvas id="pot" width="840" height="840" role="img" aria-label="কুমারের চাকায় ঘুরতে থাকা মাটির কলস"></canvas><br>
+      <button class="btn" id="shape" type="button">নতুন করে গড়ি</button>
+    </section>
+
+    <section>
+      <h2>আজকের বিশেষ সংবাদ</h2>
+      <p>রোজ তো অন্যদের খবর শোনাও। আজ নাহয় নিজেরটা শোনো।</p>
+
+      <div class="broadcast-card">
+        <div class="on-air" id="onAirBadge">
+          <span class="on-air-dot"></span>
+          <span>বিশেষ বুলেটিন</span>
+        </div>
+        <p class="final">আজ ভয়েস আর্টিস্ট সাইমা বিভার জন্মদিন!</p>
+
+        <!-- Hidden Native Audio Element for News Clip -->
+        <audio id="newsAudio" src="assets/audio/birthday26.mp3" preload="metadata"></audio>
+
+        <canvas id="wave" aria-hidden="true"></canvas>
+
+        <div class="audio-controls">
+          <button class="btn" id="newsPlayBtn" type="button" aria-pressed="false">
+            <span id="newsPlayIcon">▶</span>
+            <span id="newsPlayText">সংবাদ শুনুন</span>
+          </button>
+          <button class="btn btn-ghost" id="newsStopBtn" type="button">
+            <span>■</span>
+            <span>বন্ধ করুন</span>
+          </button>
+        </div>
+        <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>তোমার জন্য দুটো কথা</h2>
+      <div class="paper">
+        <p>প্রিয় বিভা,</p>
+        <p>জীবনের এত ক্লান্তির মাঝেও দেখো আরও একটা বছর গত হলো, মানে নতুন কিছুর অপেক্ষায়।</p>
+        <p>নতুন ভোর, নতুন আলো... আরও এক নতুন তোমার সঙ্গী হোক।</p>
+        <p>ব্যস্ততার ভিড়ে নিজের যত্ন নিতে ভুলো না। যা ভালোবেসে করছ, তা ভালোবেসেই করে যেও। নতুন বছরটা তোমার হাসিখুশিতে কাটুক।</p>
+        <p class="sign">অনেক শুভকামনা</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>চারটি প্রদীপ, চারটি শুভেচ্ছা</h2>
+      <p>একটা একটা করে জ্বালিয়ে দাও।</p>
+      <div class="lamps">
+        <button class="lamp" type="button" aria-pressed="false" data-w="তোমার কণ্ঠ আরও অনেক মানুষের চেনা হয়ে উঠুক।"><span class="flame"></span><span class="diya"></span>কণ্ঠ</button>
+        <button class="lamp" type="button" aria-pressed="false" data-w="লেখা যেন না থামে। একদিন লেখাগুলো মলাটবন্দি করে নিও। নীলক্ষেতের মোড়ে দাঁড়িয়ে কোনো এক পথিক তা হাতে নিয়ে স্মৃতিচারণ করবে না হয়!"><span class="flame"></span><span class="diya"></span>কলম</button>
+        <button class="lamp" type="button" aria-pressed="false" data-w="যেমনটা ভাবো, মাটি যেন ঠিক তেমন করেই গড়ে ওঠে। একদিন হোক তোমার নিজের প্রদর্শনী।"><span class="flame"></span><span class="diya"></span>মাটি</button>
+        <button class="lamp" type="button" aria-pressed="false" data-w="তোমাকে দেখে নতুন লিখিয়েরা সাহস পাক।"><span class="flame"></span><span class="diya"></span>নেতৃত্ব</button>
+      </div>
+      <p class="wish" id="wish" aria-live="polite">প্রতিটি প্রদীপে লুকিয়ে আছে একটি করে শুভেচ্ছা।</p>
+      <p class="final" id="final" hidden>চারদিক আলো হয়ে গেল। <br> শুভ জন্মদিন, বিভা!</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bn = (n) => String(n).padStart(2, '0').replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+
+      /* -----------------------------------------------------------
+       * 1. Countdown Timer (Dhaka Time UTC+6)
+       * ----------------------------------------------------------- */
+      function tick() {
+        const now = Date.now();
+        const y = new Date(now + 216e5).getUTCFullYear();
+        let start = Date.UTC(y, 11, 14) - 216e5;
+        if (now >= start + 864e5) start = Date.UTC(y + 1, 11, 14) - 216e5;
+        const left = start - now;
+        if (left <= 0) {
+          $('#count').innerHTML = '';
+          $('#when').textContent = 'আজ ১৪ ডিসেম্বর। দিনটা শুধুই তোমার!';
+          return;
+        }
+        const s = Math.floor(left / 1000);
+        $('#count').innerHTML = [
+          [s / 86400, 'দিন'],
+          [(s / 3600) % 24, 'ঘণ্টা'],
+          [(s / 60) % 60, 'মিনিট'],
+          [s % 60, 'সেকেন্ড']
+        ]
+          .map(([v, l]) => `<div><b>${bn(Math.floor(v))}</b>${l}</div>`)
+          .join('');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      /* -----------------------------------------------------------
+       * 2. Ambient Rongon Flower Blossoms (assets/image/gallery/red.png)
+       * ----------------------------------------------------------- */
+      function initRongonBlossoms() {
+        if (still) return;
+        const layer = $('#blossomLayer');
+        // Preload check so broken image icons never appear
+        const probe = new Image();
+        probe.src = 'assets/image/gallery/red.png';
+        probe.onload = () => {
+          const spots = [
+            { top: '6%', left: '5%', size: 150, dur: 19, delay: 0, op: 0.16 },
+            { top: '18%', right: '6%', size: 190, dur: 23, delay: 4, op: 0.14 },
+            { top: '44%', left: '3%', size: 170, dur: 21, delay: 8, op: 0.15 },
+            { top: '58%', right: '4%', size: 210, dur: 25, delay: 2, op: 0.13 },
+            { top: '80%', left: '8%', size: 165, dur: 20, delay: 6, op: 0.16 },
+            { top: '86%', right: '10%', size: 145, dur: 18, delay: 10, op: 0.15 }
+          ];
+
+          spots.forEach((sp) => {
+            const el = document.createElement('div');
+            el.className = 'rongon-bloom';
+            el.style.width = `${sp.size}px`;
+            el.style.height = `${sp.size}px`;
+            if (sp.top) el.style.top = sp.top;
+            if (sp.left) el.style.left = sp.left;
+            if (sp.right) el.style.right = sp.right;
+            el.style.setProperty('--dur', `${sp.dur}s`);
+            el.style.setProperty('--delay', `${sp.delay}s`);
+            el.style.setProperty('--max-op', sp.op);
+            layer.appendChild(el);
+          });
+        };
+      }
+      initRongonBlossoms();
+
+      /* -----------------------------------------------------------
+       * 3. Floating Sparks & Petals Canvas
+       * ----------------------------------------------------------- */
+      const sky = $('#sky');
+      const sx = sky.getContext('2d');
+      let W, H, bits = [];
+
+      function size() {
+        W = sky.width = innerWidth;
+        H = sky.height = innerHeight;
+      }
+      size();
+      addEventListener('resize', size);
+
+      for (let i = 0; i < 34; i++) {
+        bits.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 1 + Math.random() * 2,
+          v: -(0.15 + Math.random() * 0.4),
+          p: Math.random() * 7
+        });
+      }
+
+      function burst() {
+        if (still) return;
+        for (let i = 0; i < 110; i++) {
+          bits.push({
+            x: Math.random() * W,
+            y: -Math.random() * H * 0.7,
+            r: 4 + Math.random() * 5,
+            v: 1.1 + Math.random() * 1.8,
+            p: Math.random() * 7,
+            petal: 1,
+            c: ['#e11d48', '#ffc15e', '#fb7185', '#fbeee3'][i % 4]
+          });
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 4. Potter's Wheel Canvas
+       * ----------------------------------------------------------- */
+      const pot = $('#pot');
+      const px = pot.getContext('2d');
+      let grow = still ? 1 : 0;
+      let seen = false;
+
+      new IntersectionObserver(
+        (e) => {
+          if (e[0].isIntersecting && !seen) {
+            seen = true;
+            grow = 0;
+          }
+        },
+        { threshold: 0.4 }
+      ).observe(pot);
+
+      const form = [0.50, 0.70, 0.88, 0.98, 1, 0.94, 0.80, 0.58, 0.40, 0.34, 0.38, 0.50];
+      function radius(t) {
+        const i = t * (form.length - 1);
+        const a = Math.floor(i);
+        const b = Math.min(a + 1, form.length - 1);
+        return form[a] + (form[b] - form[a]) * (i - a);
+      }
+
+      function drawPot(time) {
+        const c = 840;
+        const e = grow * grow * (3 - 2 * grow);
+        const spin = still ? 0 : time / 700;
+        px.clearRect(0, 0, c, c);
+        px.fillStyle = '#4a2433';
+        px.beginPath();
+        px.ellipse(420, 730, 330, 62, 0, 0, 7);
+        px.fill();
+
+        px.strokeStyle = '#ffc15e55';
+        px.lineWidth = 3;
+        px.setLineDash([30, 22]);
+        px.lineDashOffset = -spin * 90;
+        px.beginPath();
+        px.ellipse(420, 730, 290, 52, 0, 0, 7);
+        px.stroke();
+        px.setLineDash([]);
+
+        const h = 190 + 330 * e;
+        const base = 722;
+        const rad = (t) => 210 * (1 - e) * (1 - 0.35 * t * t) + 250 * radius(t) * e;
+
+        for (let y = 0; y <= h; y += 2) {
+          const t = y / h;
+          const r = rad(t);
+          const g = px.createLinearGradient(420 - r, 0, 420 + r, 0);
+          g.addColorStop(0, '#5e2815');
+          g.addColorStop(0.35, '#d9794c');
+          g.addColorStop(0.55, '#c0673f');
+          g.addColorStop(1, '#4a1d10');
+          px.fillStyle = g;
+          px.beginPath();
+          px.ellipse(420, base - y, r, r * 0.12, 0, 0, Math.PI);
+          px.lineTo(420 + r, base - y - 3);
+          px.lineTo(420 - r, base - y - 3);
+          px.fill();
+        }
+
+        const top = rad(1);
+        px.fillStyle = '#3a160c';
+        px.strokeStyle = '#e8946a';
+        px.lineWidth = 8;
+        px.beginPath();
+        px.ellipse(420, base - h, top, top * 0.16, 0, 0, 7);
+        px.fill();
+        px.stroke();
+
+        if (e > 0.7) {
+          for (let k = 0; k < 14; k++) {
+            const a = spin + (k * Math.PI * 2) / 14;
+            if (Math.sin(a) < 0) continue;
+            [[0.36, 11], [0.46, 6], [0.26, 6]].forEach(([t, s]) => {
+              const r = rad(t);
+              px.fillStyle = 'rgba(251,238,227,' + (e - 0.7) * 3 + ')';
+              px.beginPath();
+              px.ellipse(
+                420 + Math.cos(a) * r,
+                base - h * t + Math.sin(a) * r * 0.12,
+                s * Math.sin(a) + 1,
+                s,
+                0,
+                0,
+                7
+              );
+              px.fill();
+            });
+          }
+        }
+      }
+
+      const reshape = () => { grow = still ? 1 : 0; };
+      $('#shape').onclick = reshape;
+      pot.onclick = reshape;
+
+      /* -----------------------------------------------------------
+       * 5. Audio System:
+       *    A) Calm Slow Background Birthday Music Box (Web Audio API)
+       *    B) News Audio Player (assets/audio/birthday26.mp3) + Waveform
+       * ----------------------------------------------------------- */
+      let audioCtx = null;
+      let bgMasterGain = null;
+      let bgTimer = null;
+      let bgIsPlaying = false;
+      let bgUserMuted = false;
+
+      // Soft, slow, calm music-box birthday melody
+      const melodyNotes = [
+        [261.63, 1.2], [261.63, 0.6], [293.66, 1.8], [261.63, 1.8], [349.23, 1.8], [329.63, 3.2],
+        [261.63, 1.2], [261.63, 0.6], [293.66, 1.8], [261.63, 1.8], [392.00, 1.8], [349.23, 3.2],
+        [261.63, 1.2], [261.63, 0.6], [523.25, 1.8], [440.00, 1.8], [349.23, 1.6], [329.63, 1.6], [293.66, 3.0],
+        [466.16, 1.2], [466.16, 0.6], [440.00, 1.8], [349.23, 1.8], [392.00, 1.8], [349.23, 3.6]
+      ];
+      let noteIdx = 0;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          bgMasterGain = audioCtx.createGain();
+          bgMasterGain.gain.value = 0.08; // Gentle background volume
+          bgMasterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function scheduleNextBgNote() {
+        if (!bgIsPlaying || bgUserMuted) return;
+        ensureAudioContext();
+
+        const [freq, beats] = melodyNotes[noteIdx];
+        noteIdx = (noteIdx + 1) % melodyNotes.length;
+
+        const duration = beats * 0.85; // Slow, peaceful tempo
+        const now = audioCtx.currentTime;
+
+        // Warm sine + soft harmonic overtone for music-box timbre
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.value = 0.12;
+
+        // Soft attack and long gentle decay
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.45, now + 0.14);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 1.1);
+
+        osc1.connect(noteGain);
+        osc2.connect(subGain);
+        subGain.connect(noteGain);
+        noteGain.connect(bgMasterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 1.2);
+        osc2.stop(now + duration + 1.2);
+
+        bgTimer = setTimeout(scheduleNextBgNote, duration * 1000);
+      }
+
+      function updateAmbientUI(playing) {
+        const pill = $('#ambientToggle');
+        const label = $('#ambientLabel');
+        pill.dataset.playing = String(playing);
+        label.textContent = playing ? 'আবহ সুর চলছে' : 'আবহ সুর চালু করুন';
+      }
+
+      function startBackgroundMusic() {
+        if (bgUserMuted || bgIsPlaying) return;
+        try {
+          ensureAudioContext();
+          if (audioCtx.state === 'running') {
+            bgIsPlaying = true;
+            updateAmbientUI(true);
+            scheduleNextBgNote();
+          }
+        } catch (_) {
+          // Will retry on first user interaction
+        }
+      }
+
+      function stopBackgroundMusic() {
+        bgIsPlaying = false;
+        clearTimeout(bgTimer);
+        updateAmbientUI(false);
+      }
+
+      function setBgDucking(duck) {
+        if (!bgMasterGain || !audioCtx) return;
+        const target = duck ? 0.012 : 0.08;
+        bgMasterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.3);
+      }
+
+      // Attempt immediate autoplay on visit, plus unlock on first user interaction
+      startBackgroundMusic();
+      const unlockEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      const handleFirstInteraction = () => {
+        if (!bgUserMuted && !bgIsPlaying) {
+          startBackgroundMusic();
+        }
+        if (bgIsPlaying) {
+          unlockEvents.forEach((ev) => removeEventListener(ev, handleFirstInteraction));
+        }
+      };
+      unlockEvents.forEach((ev) => addEventListener(ev, handleFirstInteraction, { passive: true }));
+
+      $('#ambientToggle').onclick = () => {
+        if (bgIsPlaying) {
+          bgUserMuted = true;
+          stopBackgroundMusic();
+        } else {
+          bgUserMuted = false;
+          startBackgroundMusic();
+        }
+      };
+
+      /* -----------------------------------------------------------
+       * 6. Birthday News Audio Clip (assets/audio/birthday26.mp3)
+       * ----------------------------------------------------------- */
+      const newsAudio = $('#newsAudio');
+      const newsPlayBtn = $('#newsPlayBtn');
+      const newsStopBtn = $('#newsStopBtn');
+      const newsPlayIcon = $('#newsPlayIcon');
+      const newsPlayText = $('#newsPlayText');
+      const onAirBadge = $('#onAirBadge');
+      const audioStatus = $('#audioStatus');
+
+      let analyser = null;
+      let dataArray = null;
+      let mediaSourceConnected = false;
+
+      function setupNewsAnalyser() {
+        if (mediaSourceConnected) return;
+        try {
+          ensureAudioContext();
+          const src = audioCtx.createMediaElementSource(newsAudio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          dataArray = new Uint8Array(analyser.frequencyBinCount);
+          src.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          mediaSourceConnected = true;
+        } catch (_) {
+          // Fallback to simulated wave if local file CORS blocks WebAudio analyser
+        }
+      }
+
+      function setNewsPlayingState(isPlaying) {
+        newsPlayBtn.setAttribute('aria-pressed', String(isPlaying));
+        newsPlayIcon.textContent = isPlaying ? '❚❚' : '▶';
+        newsPlayText.textContent = isPlaying ? 'বিরতি দিন' : 'সংবাদ শুনুন';
+        onAirBadge.classList.toggle('playing', isPlaying);
+        setBgDucking(isPlaying);
+      }
+
+      newsPlayBtn.onclick = async () => {
+        if (newsAudio.paused) {
+          setupNewsAnalyser();
+          try {
+            await newsAudio.play();
+            setNewsPlayingState(true);
+            audioStatus.textContent = 'জন্মদিনের বিশেষ সংবাদ প্রচারিত হচ্ছে...';
+            burst();
+          } catch (err) {
+            audioStatus.textContent = 'অডিও ফাইলটি (assets/audio/birthday26.mp3) পাওয়া যায়নি বা প্লে করা যাচ্ছে না।';
+          }
+        } else {
+          newsAudio.pause();
+          setNewsPlayingState(false);
+          audioStatus.textContent = 'সংবাদ সাময়িক বিরতিতে আছে।';
+        }
+      };
+
+      newsStopBtn.onclick = () => {
+        newsAudio.pause();
+        newsAudio.currentTime = 0;
+        setNewsPlayingState(false);
+        audioStatus.textContent = 'সংবাদ বন্ধ করা হয়েছে।';
+      };
+
+      newsAudio.addEventListener('ended', () => {
+        setNewsPlayingState(false);
+        audioStatus.textContent = 'আজকের বিশেষ সংবাদ এখানেই শেষ হলো। শুভ জন্মদিন, বিভা!';
+      });
+
+      newsAudio.addEventListener('error', () => {
+        setNewsPlayingState(false);
+        audioStatus.textContent = 'অডিও লোড হতে সমস্যা হয়েছে (assets/audio/birthday26.mp3)।';
+      });
+
+      /* -----------------------------------------------------------
+       * 7. Waveform Visualizer
+       * ----------------------------------------------------------- */
+      const wave = $('#wave');
+      const wx = wave.getContext('2d');
+      let smoothLoud = 0.15;
+
+      function drawWave(time) {
+        const w = (wave.width = wave.clientWidth);
+        const h = (wave.height = 110);
+        wx.clearRect(0, 0, w, h);
+
+        const active = !newsAudio.paused && !newsAudio.ended;
+        let energy = 0;
+
+        if (active && analyser && dataArray) {
+          analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+          energy = sum / (dataArray.length * 255);
+        } else if (active) {
+          energy = 0.55;
+        }
+
+        smoothLoud += ((active ? Math.max(0.35, energy * 2.2) : 0.14) - smoothLoud) * 0.1;
+
+        const step = 9;
+        for (let x = 4; x < w; x += step) {
+          const idx = Math.floor((x / w) * (dataArray ? dataArray.length : 32));
+          const freqBoost = active && dataArray ? dataArray[idx] / 255 : 0.5;
+          const envelope = Math.sin((Math.PI * x) / w);
+          const harmonic = Math.abs(Math.sin(x * 0.045 + time / 240) * Math.sin(x * 0.017 - time / 480));
+          const barH = 4 + harmonic * 95 * smoothLoud * (0.4 + freqBoost) * envelope;
+
+          wx.fillStyle = x % 27 < 9 ? '#ffc15e' : '#e11d48';
+          wx.beginPath();
+          wx.roundRect(x, (h - barH) / 2, 4, barH, 2);
+          wx.fill();
+        }
+      }
+
+      /* -----------------------------------------------------------
+       * 8. Four Lamps & Wishes
+       * ----------------------------------------------------------- */
+      const lamps = [...document.querySelectorAll('.lamp')];
+      lamps.forEach((l) => {
+        l.onclick = () => {
+          const first = l.getAttribute('aria-pressed') !== 'true';
+          l.setAttribute('aria-pressed', 'true');
+          $('#wish').textContent = l.dataset.w;
+          if (first && lamps.every((x) => x.getAttribute('aria-pressed') === 'true')) {
+            $('#final').hidden = false;
+            burst();
+          }
+        };
+      });
+
+      /* -----------------------------------------------------------
+       * 9. Main Animation Loop
+       * ----------------------------------------------------------- */
+      function frame(time) {
+        sx.clearRect(0, 0, W, H);
+        bits = bits.filter((b) => !(b.petal && b.y > H + 20));
+        for (const b of bits) {
+          if (!still) {
+            b.y += b.v;
+            b.x += Math.sin(time / 900 + b.p) * (b.petal ? 1 : 0.2);
+          }
+          if (!b.petal && b.y < -5) b.y = H + 5;
+          sx.fillStyle = b.c || '#ffc15e';
+          sx.globalAlpha = b.petal ? 0.85 : 0.25 + 0.35 * Math.abs(Math.sin(time / 700 + b.p));
+          sx.beginPath();
+          sx.ellipse(b.x, b.y, b.r, b.petal ? b.r * 0.5 : b.r, b.petal ? time / 500 + b.p : 0, 0, 7);
+          sx.fill();
+        }
+        if (grow < 1) grow = Math.min(1, grow + 0.006);
+        drawPot(time);
+        drawWave(time);
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+      burst();
+    })();
+  </script>
+</body>
+</html>
