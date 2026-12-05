@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>শুভ জন্মদিন, বিভা</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Anek+Bangla:wght@300;400;600&family=Tiro+Bangla:ital@0;1&display=swap">
+<style>
+/* evening in a potter's studio: one centred column, four crafts, four lamps. Single dark look by choice. */
+:root{color-scheme:dark;--night:#1c0b14;--dusk:#2d111f;--rose:#e11d48;--clay:#c0673f;--flame:#ffc15e;--slip:#fbeee3;--mute:#cfaeb4;
+--display:'Galada','Tiro Bangla',serif;--body:'Anek Bangla',system-ui,sans-serif;--letter:'Tiro Bangla',serif}
+body{background:var(--night);color:var(--slip);font:300 1.08rem/1.8 var(--body);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{max-width:760px;margin:0 auto;padding-block:3.5rem;text-align:center}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(3.2rem,13vw,7rem);line-height:1.35;color:var(--flame)}
+h1 span{display:block;color:var(--slip);animation:rise 1.2s ease both}
+h1 span+span{color:var(--rose);animation-delay:.35s;font-size:1.25em}
+h2{font-size:clamp(2rem,7vw,3rem);color:var(--flame);line-height:1.5}
+p{max-width:34em;margin:.6rem auto}
+.sm{color:var(--mute);font-size:.95rem}
+@keyframes rise{from{transform:translateY(24px);opacity:.15}to{transform:none;opacity:1}}
+.sun{width:150px;aspect-ratio:1;margin:0 auto 1rem;border-radius:50%;background:radial-gradient(circle,var(--flame) 0 12%,var(--rose) 32%,transparent 70%);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18)}}
+.count{display:flex;justify-content:center;gap:clamp(.6rem,4vw,2rem);margin:1.5rem 0;font-variant-numeric:tabular-nums}
+.count b{display:block;font:600 clamp(1.8rem,8vw,3rem)/1.2 var(--body);color:var(--flame)}
+button{font:600 1rem var(--body);color:var(--slip);background:var(--rose);border:0;border-radius:99px;padding:.7rem 1.6rem;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+#pot{width:min(100%,420px);aspect-ratio:1;touch-action:manipulation;cursor:pointer}
+#wave{width:100%;height:120px;display:block;margin:1rem 0}
+.paper{background:var(--slip);color:var(--dusk);font-family:var(--letter);text-align:left;padding:clamp(1.3rem,6vw,3rem);border-radius:4px;transform:rotate(-1deg);box-shadow:0 20px 50px #0008;margin-top:1.5rem}
+.paper p{margin:0 0 1rem}
+.paper .sign{text-align:right;margin:0;font-family:var(--display);font-size:1.5rem;color:var(--rose)}
+.lamps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:2rem 0}
+@media(max-width:560px){.lamps{grid-template-columns:repeat(2,1fr)}}
+.lamp{background:none;border-radius:14px;padding:.5rem;display:flex;flex-direction:column;align-items:center;color:var(--mute)}
+.flame{width:22px;height:38px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 0 12%,var(--flame) 35%,var(--rose));opacity:0;transform:scale(.2);transform-origin:bottom;transition:.5s}
+.diya{width:84px;height:38px;border-radius:6px 6px 50% 50%/6px 6px 100% 100%;background:linear-gradient(var(--clay),#7d3a22);border-top:4px solid #e08a5c;margin-bottom:.4rem}
+.lamp[aria-pressed=true]{color:var(--slip)}
+.lamp[aria-pressed=true] .flame{opacity:1;transform:none;box-shadow:0 0 35px 12px #ffc15e66;animation:flick .5s infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+.wish{min-height:5.5em;font-family:var(--letter);font-size:1.2rem}
+.final{font-family:var(--display);font-size:clamp(1.8rem,7vw,2.8rem);color:var(--flame);line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section>
+  <div class="sun" aria-hidden="true"></div>
+  <h1><span>শুভ জন্মদিন</span><span>বিভা</span></h1>
+  <p>বিভা মানে আলো। তোমার সেই আলো কখনো কণ্ঠে শোনা যায়, কখনো লেখায় পড়া যায়, কখনো আবার মাটির গায়ে ছুঁয়ে দেখা যায়।</p>
+  <div class="count" id="count" aria-label="জন্মদিনের বাকি সময়"></div>
+  <p class="sm" id="when">১৪ ডিসেম্বরের অপেক্ষায়</p>
+</section>
+
+<section>
+  <h2>মাটি থেকে অবয়ব</h2>
+  <p>একদলা কাদা, একটা ঘুরন্ত চাকা, আর একটু ধৈর্য। বাকিটা তো তুমিই ভালো জানো। তবু আজ তোমার জন্য একটা কলস গড়ে দিলাম।</p>
+  <canvas id="pot" width="840" height="840" role="img" aria-label="কুমারের চাকায় ঘুরতে থাকা মাটির কলস"></canvas><br>
+  <button id="shape">নতুন করে গড়ি</button>
+</section>
+
+<section>
+  <h2>আজকের বিশেষ সংবাদ</h2>
+  <p>রোজ তো অন্যদের খবর শোনাও। আজ নাহয় নিজেরটা শোনো।</p>
+  <p class="final">আজ ভয়েস আর্টিস্ট সাইমা বিভার জন্মদিন!</p>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <button id="play">জন্মদিনের সুর শোনো</button>
+</section>
+
+<section>
+  <h2>তোমার জন্য দুটো কথা</h2>
+  <div class="paper">
+    <p>প্রিয় বিভা,</p>
+    <p>জীবনের এত ক্লান্তির মাঝেও দেখো আরও একটা বছর গত হলো, মানে নতুন কিছুর অপেক্ষায়।</p>
+    <p>নতুন ভোর, নতুন আলো... আরও এক নতুন তোমার সঙ্গী হোক।</p>
+    <p>ব্যস্ততার ভিড়ে নিজের যত্ন নিতে ভুলো না। যা ভালোবেসে করছ, তা ভালোবেসেই করে যেও। নতুন বছরটা তোমার হাসিখুশিতে কাটুক।</p>
+    <p class="sign">অনেক শুভকামনা</p>
+  </div>
+</section>
+
+<section>
+  <h2>চারটি প্রদীপ, চারটি শুভেচ্ছা</h2>
+  <p>একটা একটা করে জ্বালিয়ে দাও।</p>
+  <div class="lamps">
+    <button class="lamp" aria-pressed="false" data-w="তোমার কণ্ঠ আরও অনেক মানুষের চেনা হয়ে উঠুক।"><span class="flame"></span><span class="diya"></span>কণ্ঠ</button>
+    <button class="lamp" aria-pressed="false" data-w="লেখা যেন না থামে। একদিন লেখাগুলো মলাটবন্দি করে নিও। নীলক্ষেতের মোড়ে দাঁড়িয়ে কোনো এক পথিক তা হাতে নিয়ে স্মৃতিচারণ করবে না হয়!।"><span class="flame"></span><span class="diya"></span>কলম</button>
+    <button class="lamp" aria-pressed="false" data-w="যেমনটা ভাবো, মাটি যেন ঠিক তেমন করেই গড়ে ওঠে। একদিন হোক তোমার নিজের প্রদর্শনী।"><span class="flame"></span><span class="diya"></span>মাটি</button>
+    <button class="lamp" aria-pressed="false" data-w="তোমাকে দেখে নতুন লিখিয়েরা সাহস পাক।"><span class="flame"></span><span class="diya"></span>নেতৃত্ব</button>
+  </div>
+  <p class="wish" id="wish" aria-live="polite">প্রতিটি প্রদীপে লুকিয়ে আছে একটি করে শুভেচ্ছা।</p>
+  <p class="final" id="final" hidden>চারদিক আলো হয়ে গেল। <br> শুভ জন্মদিন, বিভা!</p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bn=n=>String(n).padStart(2,'0').replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+
+// countdown on Dhaka time (UTC+6), repeats every year
+function tick(){
+  const now=Date.now(), y=new Date(now+216e5).getUTCFullYear();
+  let start=Date.UTC(y,11,14)-216e5;
+  if(now>=start+864e5) start=Date.UTC(y+1,11,14)-216e5;
+  const left=start-now;
+  if(left<=0){$('#count').innerHTML='';$('#when').textContent='আজ ১৪ ডিসেম্বর। দিনটা শুধুই তোমার!';return}
+  const s=Math.floor(left/1000);
+  $('#count').innerHTML=[[s/86400,'দিন'],[s/3600%24,'ঘণ্টা'],[s/60%60,'মিনিট'],[s%60,'সেকেন্ড']].map(([v,l])=>`<div><b>${bn(Math.floor(v))}</b>${l}</div>`).join('');
+}
+tick();setInterval(tick,1000);
+
+// floating sparks and petals
+const sky=$('#sky'),sx=sky.getContext('2d');let W,H,bits=[];
+function size(){W=sky.width=innerWidth;H=sky.height=innerHeight}size();addEventListener('resize',size);
+for(let i=0;i<34;i++)bits.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2,v:-(.15+Math.random()*.4),p:Math.random()*7});
+function burst(){if(still)return;for(let i=0;i<130;i++)bits.push({x:Math.random()*W,y:-Math.random()*H*.7,r:4+Math.random()*5,v:1.2+Math.random()*2,p:Math.random()*7,petal:1,c:['#e11d48','#ffc15e','#fb7185','#fbeee3'][i%4]})}
+
+// potter's wheel
+const pot=$('#pot'),px=pot.getContext('2d');let grow=still?1:0,seen=false;
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){seen=true;grow=0}},{threshold:.4}).observe(pot);
+const form=[.50,.70,.88,.98,1,.94,.80,.58,.40,.34,.38,.50];
+function radius(t){const i=t*(form.length-1),a=Math.floor(i),b=Math.min(a+1,form.length-1);return form[a]+(form[b]-form[a])*(i-a)}
+function drawPot(time){
+  const c=840,e=grow*grow*(3-2*grow),spin=still?0:time/700;
+  px.clearRect(0,0,c,c);
+  px.fillStyle='#4a2433';px.beginPath();px.ellipse(420,730,330,62,0,0,7);px.fill();
+  px.strokeStyle='#ffc15e55';px.lineWidth=3;px.setLineDash([30,22]);px.lineDashOffset=-spin*90;px.beginPath();px.ellipse(420,730,290,52,0,0,7);px.stroke();px.setLineDash([]);
+  const h=190+330*e,base=722,rad=t=>(210*(1-e)*(1-.35*t*t))+250*radius(t)*e;
+  for(let y=0;y<=h;y+=2){
+    const t=y/h,r=rad(t),g=px.createLinearGradient(420-r,0,420+r,0);
+    g.addColorStop(0,'#5e2815');g.addColorStop(.35,'#d9794c');g.addColorStop(.55,'#c0673f');g.addColorStop(1,'#4a1d10');
+    px.fillStyle=g;px.beginPath();px.ellipse(420,base-y,r,r*.12,0,0,Math.PI);px.lineTo(420+r,base-y-3);px.lineTo(420-r,base-y-3);px.fill();
+  }
+  const top=rad(1);px.fillStyle='#3a160c';px.strokeStyle='#e8946a';px.lineWidth=8;px.beginPath();px.ellipse(420,base-h,top,top*.16,0,0,7);px.fill();px.stroke();
+  // painted alpona dots travelling round the belly
+  if(e>.7)for(let k=0;k<14;k++){
+    const a=spin+k*Math.PI*2/14;if(Math.sin(a)<0)continue;
+    [[.36,11],[.46,6],[.26,6]].forEach(([t,s])=>{const r=rad(t);px.fillStyle='rgba(251,238,227,'+(e-.7)*3+')';px.beginPath();px.ellipse(420+Math.cos(a)*r,base-h*t+Math.sin(a)*r*.12,s*Math.sin(a)+1,s,0,0,7);px.fill()});
+  }
+}
+const reshape=()=>{grow=still?1:0};$('#shape').onclick=reshape;pot.onclick=reshape;
+
+// birthday tune (public-domain melody) and voice waveform
+const wave=$('#wave'),wx=wave.getContext('2d');let ac,loud=0,until=0;
+$('#play').onclick=()=>{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(ac.currentTime<until)return;
+  let t=ac.currentTime+.05;
+  const G=392,A=440,B=494,C=523,D=587,E=659,F=698,g=784;
+  [[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],[G,.75],[G,.25],[g,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,2]].forEach(([f,d])=>{
+    const o=ac.createOscillator(),v=ac.createGain(),len=d*.42;
+    o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.2,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len);t+=len;
+  });
+  until=t;burst();
+};
+function drawWave(time){
+  const w=wave.width=wave.clientWidth,h=wave.height=120;
+  loud+=((ac&&ac.currentTime<until?1:.18)-loud)*.06;
+  for(let x=4;x<w;x+=9){
+    const a=4+Math.abs(Math.sin(x*.045+time/260)*Math.sin(x*.017-time/500))*100*loud*Math.sin(Math.PI*x/w);
+    wx.fillStyle=x%27<9?'#ffc15e':'#e11d48';wx.fillRect(x,(h-a)/2,4,a);
+  }
+}
+
+// lamps
+const lamps=[...document.querySelectorAll('.lamp')];
+lamps.forEach(l=>l.onclick=()=>{
+  const first=l.getAttribute('aria-pressed')!=='true';
+  l.setAttribute('aria-pressed','true');$('#wish').textContent=l.dataset.w;
+  if(first&&lamps.every(x=>x.getAttribute('aria-pressed')==='true')){$('#final').hidden=false;burst()}
+});
+
+function frame(time){
+  sx.clearRect(0,0,W,H);
+  bits=bits.filter(b=>!(b.petal&&b.y>H+20));
+  for(const b of bits){
+    if(!still){b.y+=b.v;b.x+=Math.sin(time/900+b.p)*(b.petal?1:.2)}
+    if(!b.petal&&b.y<-5)b.y=H+5;
+    sx.fillStyle=b.c||'#ffc15e';sx.globalAlpha=b.petal?.9:.25+.35*Math.abs(Math.sin(time/700+b.p));
+    sx.beginPath();sx.ellipse(b.x,b.y,b.r,b.petal?b.r*.5:b.r,b.petal?time/500+b.p:0,0,7);sx.fill();
+  }
+  if(grow<1)grow=Math.min(1,grow+.006);
+  drawPot(time);drawWave(time);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+burst();
+</script>
+
+</body></html>
