@@ -1201,7 +1201,7 @@
       ----------------------------------------------------------- */
       function getCurrentDec14Window(nowMs) {
         const dhakaYear = new Date(nowMs + 216e5).getUTCFullYear();
-        let start = Date.UTC(dhakaYear, 11, 14) - 216e5;
+        let start = Date.UTC(dhakaYear, 11, 12) - 216e5;
         let end = start + 864e5;
         if (nowMs >= end) {
           start = Date.UTC(dhakaYear + 1, 11, 14) - 216e5;
