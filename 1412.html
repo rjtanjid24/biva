@@ -805,7 +805,7 @@
       transform: scale(1.08) rotate(5deg);
     }
 
-    /* Page 6: Frame Top -> Big "শুভ জন্মদিন" Middle -> Box With Animated Text & Rongon Inside */
+    /* Page 6: Frame Top -> Big "শুভ জন্মদিন, বিভা" Middle -> Box With Animated Text & Rongon Inside */
     .finale-page-body {
       gap: 0.62rem;
     }
@@ -1289,11 +1289,11 @@
               <span class="deco" style="left:-7%;bottom:12%;font-size:calc(var(--u)*4);color:#ffb300;animation-delay:1.1s" aria-hidden="true">★</span>
             </div>
 
-            <h2 class="finale-big-title">শুভ জন্মদিন</h2>
+            <h2 class="finale-big-title">শুভ জন্মদিন, বিভা 🌸</h2>
 
             <div class="finale-rongon-box">
               <div class="box-rongon-bg" id="boxRongonBg" aria-hidden="true"></div>
-              <p class="finale-box-text" id="finaleAnimatedText">রঙিন আর আলোকিত হোক প্রতিটি দিন</p>
+              <p class="finale-box-text" id="finaleAnimatedText">রঙিন আর আলোকিত হোক প্রতিটি দিন। আলোর পথে ভালো থেকো।</p>
             </div>
           </div>
 
@@ -1339,7 +1339,7 @@
       ----------------------------------------------------------- */
       function getCurrentDec14Window(nowMs) {
         const dhakaYear = new Date(nowMs + 216e5).getUTCFullYear();
-        let start = Date.UTC(dhakaYear, 11, 12) - 216e5;
+        let start = Date.UTC(dhakaYear, 11, 14) - 216e5;
         let end = Date.UTC(dhakaYear, 11, 15) - 216e5;
         if (nowMs >= end) {
           start = Date.UTC(dhakaYear + 1, 11, 14) - 216e5;
