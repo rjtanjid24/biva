@@ -6,9 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>শুভ জন্মদিন, বিভা</title>
 
-  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1200px)">
+  <link rel="preload" href="assets/fonts/StarNews-Regular-V1.1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/StarNews-Bold-V1.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +16,10 @@
   <style>
     @font-face {
       font-family: 'StarNews';
-      src: url('https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2') format('woff2');
+      src:
+        url('assets/fonts/StarNews-Regular-V1.1.woff2') format('woff2'),
+        url('assets/fonts/StarNews-Regular.woff2') format('woff2'),
+        url('assets/fonts/StarNews-Regular.ttf') format('truetype');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -25,7 +27,9 @@
 
     @font-face {
       font-family: 'StarNews';
-      src: url('https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2') format('woff2');
+      src:
+        url('assets/fonts/StarNews-SemiBold.woff2') format('woff2'),
+        url('assets/fonts/StarNews-SemiBold.ttf') format('truetype');
       font-weight: 600;
       font-style: normal;
       font-display: swap;
@@ -33,7 +37,10 @@
 
     @font-face {
       font-family: 'StarNews';
-      src: url('https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2') format('woff2');
+      src:
+        url('assets/fonts/StarNews-Bold-V1.woff2') format('woff2'),
+        url('assets/fonts/StarNews-Bold.woff2') format('woff2'),
+        url('assets/fonts/StarNews-Bold.ttf') format('truetype');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
@@ -798,59 +805,25 @@
       transform: scale(1.08) rotate(5deg);
     }
 
-    /* Page 6: Blooming Rongon Finale + Copied Taped Photo Frame Design & Animation + Final Wish */
-    .finale-showcase {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-
-    .finale-flower-box {
-      width: 112px;
-      height: 112px;
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .blooming-finale {
-      width: 108px;
-      height: 108px;
-      animation: finalePop 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes finalePop {
-      0% {
-        opacity: 0;
-        transform: scale(0.2) rotate(-24deg);
-      }
-      65% {
-        opacity: 1;
-        transform: scale(1.08) rotate(6deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
+    /* Page 6: Frame Top -> Big "শুভ জন্মদিন" Middle -> Box With Animated Text & Rongon Inside */
+    .finale-page-body {
+      gap: 0.62rem;
     }
 
     .frame-wrap {
       position: relative;
       flex: none;
-      margin-top: calc(var(--u) * 2.2);
+      margin-top: calc(var(--u) * 1.4);
     }
 
     .frame {
       position: relative;
-      width: calc(var(--u) * 44);
-      height: calc(var(--u) * 53);
-      padding: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 6.2);
+      width: calc(var(--u) * 38);
+      height: calc(var(--u) * 45);
+      padding: calc(var(--u) * 1.8) calc(var(--u) * 1.8) calc(var(--u) * 5.2);
       background: linear-gradient(180deg, #fffdf9, #fff6ea);
-      border: calc(var(--u) * 1.1) solid #d99b66;
-      border-radius: calc(var(--u) * 1.8);
+      border: calc(var(--u) * 1) solid #d99b66;
+      border-radius: calc(var(--u) * 1.6);
       box-shadow:
         0 calc(var(--u) * 2) calc(var(--u) * 4.5) rgba(110, 50, 70, 0.22),
         inset 0 0 0 2px #f5dcc0;
@@ -870,9 +843,9 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: calc(var(--u) * 1);
+      bottom: calc(var(--u) * 0.9);
       text-align: center;
-      font-size: calc(var(--u) * 2.8);
+      font-size: calc(var(--u) * 2.5);
       font-weight: 700;
       color: #b8326a;
     }
@@ -969,12 +942,90 @@
       margin-top: 4px;
     }
 
-    .ending-wish {
-      margin: 0;
-      font-size: clamp(1.32rem, 5.6vw, 1.7rem);
+    .finale-big-title {
+      margin: 0.08rem 0;
+      font-size: clamp(1.8rem, 7.8vw, 2.35rem);
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.18;
       color: var(--rongon);
+      text-align: center;
+    }
+
+    .finale-rongon-box {
+      position: relative;
+      width: 100%;
+      min-height: 104px;
+      padding: 0.85rem 1rem;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 244, 247, 0.95) 100%);
+      border: 1px solid rgba(216, 27, 67, 0.22);
+      box-shadow: 0 10px 24px rgba(34, 19, 24, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .box-rongon-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .box-rongon-anim {
+      width: 118px;
+      height: 118px;
+      opacity: 0.26;
+      animation: boxRongonPulse 5.5s ease-in-out infinite;
+    }
+
+    .box-rongon-anim svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes boxRongonPulse {
+      0% {
+        opacity: 0.14;
+        transform: scale(0.75) rotate(-10deg);
+      }
+      50% {
+        opacity: 0.34;
+        transform: scale(1.06) rotate(8deg);
+      }
+      100% {
+        opacity: 0.14;
+        transform: scale(0.75) rotate(-10deg);
+      }
+    }
+
+    .finale-box-text {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: var(--font-script);
+      font-size: clamp(1rem, 4.3vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--rongon-deep);
+      animation: boxTextReveal 1.1s ease-out both;
+    }
+
+    @keyframes boxTextReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* On-Screen Wait Modal */
@@ -1038,7 +1089,7 @@
 </head>
 <body>
 
-  <!-- Blooming Rongon Flowers Only on Main Interface -->
+  <!-- Blooming Rongon Flowers Only on Main Artboard -->
   <div class="main-bloom-layer" id="mainBloomLayer" aria-hidden="true"></div>
 
   <div class="viewport-shell">
@@ -1209,40 +1260,43 @@
           </div>
         </section>
 
-        <!-- Page 6: Blooming Rongon Finale + Taped Photo Frame + Final Wish -->
+        <!-- Page 6: Frame Top -> Big "শুভ জন্মদিন" Middle -> Box With Animated Text & Rongon Inside -->
         <section class="page" data-page="5">
-          <div class="page-body">
-            <div class="finale-showcase">
-              <div class="finale-flower-box" id="finaleFlowerBox"></div>
+          <div class="page-body finale-page-body">
+            <div class="frame-wrap">
+              <span class="paper-tape tl" aria-hidden="true"></span>
+              <span class="paper-tape tr" aria-hidden="true"></span>
+              <span class="paper-tape bm" aria-hidden="true"></span>
 
-              <div class="frame-wrap">
-                <span class="paper-tape tl" aria-hidden="true"></span>
-                <span class="paper-tape tr" aria-hidden="true"></span>
-                <span class="paper-tape bm" aria-hidden="true"></span>
-
-                <div class="frame">
-                  <div class="inner">
-                    <div class="photo-viewport" id="photoViewport" aria-label="বিভা-এর ছবির অ্যালবাম">
-                      <div class="photo-fallback" id="photoFallback">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                          <rect x="3" y="3" width="18" height="18" rx="3"/>
-                          <circle cx="8.5" cy="8.5" r="1.5"/>
-                          <polyline points="21 15 16 10 5 21"/>
-                        </svg>
-                        <span>বিভা</span>
-                      </div>
+              <div class="frame">
+                <div class="inner">
+                  <div class="photo-viewport" id="photoViewport" aria-label="বিভা-এর ছবির অ্যালবাম">
+                    <div class="photo-fallback" id="photoFallback">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                      </svg>
+                      <span>বিভা</span>
                     </div>
                   </div>
-                  <span class="frame-caption">শুভ জন্মদিন 🌸</span>
                 </div>
-
-                <span class="deco" style="left:-9%;top:18%;font-size:calc(var(--u)*5);color:#ff6b9d" aria-hidden="true">♥</span>
-                <span class="deco" style="right:-9%;top:22%;font-size:calc(var(--u)*4.6);color:#8c5cff;animation-delay:.7s" aria-hidden="true">✦</span>
-                <span class="deco" style="left:-7%;bottom:12%;font-size:calc(var(--u)*4.2);color:#ffb300;animation-delay:1.1s" aria-hidden="true">★</span>
+                <span class="frame-caption">বিভা 🌸</span>
               </div>
+
+              <span class="deco" style="left:-9%;top:18%;font-size:calc(var(--u)*4.8);color:#ff6b9d" aria-hidden="true">♥</span>
+              <span class="deco" style="right:-9%;top:22%;font-size:calc(var(--u)*4.4);color:#8c5cff;animation-delay:.7s" aria-hidden="true">✦</span>
+              <span class="deco" style="left:-7%;bottom:12%;font-size:calc(var(--u)*4);color:#ffb300;animation-delay:1.1s" aria-hidden="true">★</span>
             </div>
-            <p class="ending-wish">শুভ জন্মদিন, বিভা<br>রঙিন আর আলোকিত হোক প্রতিটি দিন</p>
+
+            <h2 class="finale-big-title">শুভ জন্মদিন</h2>
+
+            <div class="finale-rongon-box">
+              <div class="box-rongon-bg" id="boxRongonBg" aria-hidden="true"></div>
+              <p class="finale-box-text" id="finaleAnimatedText">রঙিন আর আলোকিত হোক প্রতিটি দিন</p>
+            </div>
           </div>
+
           <div class="dock-center">
             <button class="go-icon-btn" type="button" data-go="0" aria-label="শুরু">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1286,7 +1340,7 @@
       function getCurrentDec14Window(nowMs) {
         const dhakaYear = new Date(nowMs + 216e5).getUTCFullYear();
         let start = Date.UTC(dhakaYear, 11, 12) - 216e5;
-        let end = start + 864e5;
+        let end = Date.UTC(dhakaYear, 11, 15) - 216e5;
         if (nowMs >= end) {
           start = Date.UTC(dhakaYear + 1, 11, 14) - 216e5;
           end = start + 864e5;
@@ -1397,8 +1451,16 @@
       })();
 
       function runFinaleBloom() {
-        const box = $('#finaleFlowerBox');
-        box.innerHTML = `<div class="blooming-finale">${buildRongonSvg('end-rongon')}</div>`;
+        const boxBg = $('#boxRongonBg');
+        const txtEl = $('#finaleAnimatedText');
+        if (boxBg) {
+          boxBg.innerHTML = `<div class="box-rongon-anim">${buildRongonSvg('box-rongon')}</div>`;
+        }
+        if (txtEl) {
+          txtEl.style.animation = 'none';
+          void txtEl.offsetWidth;
+          txtEl.style.animation = 'boxTextReveal 1.1s ease-out both';
+        }
       }
 
       /* -----------------------------------------------------------
@@ -1506,8 +1568,12 @@
       ----------------------------------------------------------- */
       function tickClock() {
         const now = Date.now();
-        const { start } = getCurrentDec14Window(now);
-        const rem = start - now;
+        const dhakaYear = new Date(now + 216e5).getUTCFullYear();
+        let targetStart = Date.UTC(dhakaYear, 11, 14) - 216e5;
+        if (now >= targetStart + 864e5) {
+          targetStart = Date.UTC(dhakaYear + 1, 11, 14) - 216e5;
+        }
+        const rem = targetStart - now;
 
         if (rem <= 0) {
           $('#timerGrid').innerHTML = '';
